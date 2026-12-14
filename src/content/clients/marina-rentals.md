@@ -1,5 +1,5 @@
 ---
-featured: 4
+featured: 3
 name: "Marina Rentals"
 url: "https://marinarentals-ec.com/"
 thumbnail: "/images/clients/marina-rentals-ec.png"
