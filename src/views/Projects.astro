@@ -2,7 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import WorkGrid from '../components/WorkGrid.astro';
 import { getProjects, getClients } from '../data/work';
-import { getLangFromUrl, useTranslations, path } from '../i18n/ui';
+import { getLangFromUrl, useTranslations, path, projectPath } from '../i18n/ui';
+import { abs, pageNode, sectionCrumbs, PERSON_ID } from '../data/schema';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -16,10 +17,29 @@ const filters = [
 ];
 const archivedCount =
   projects.filter((p) => p.data.status === 'archived').length + clients.filter((c) => c.status === 'archived').length;
+
+const pageTitle = `${t('work.title')} — Wilson Yépez @Pryw00`;
+const schema = [
+  pageNode('CollectionPage', lang, abs(path('projects', lang)), pageTitle, t('work.lead'), {
+    about: { '@id': PERSON_ID },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: projects.length,
+      itemListElement: projects.map((p, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: abs(projectPath(p.slug, lang)),
+        name: p.data.title,
+      })),
+    },
+  }),
+  sectionCrumbs(lang, 'projects', t('work.title')),
+];
 ---
 <BaseLayout
-  title={`${t('work.title')} — Wilson Yépez @Pryw00`}
+  title={pageTitle}
   description={t('work.lead')}
+  schema={schema}
 >
   <div class="wrap grid grid-cols-1 gap-(--space-md) pt-[calc(var(--header-h)+var(--space-md))] pb-(--space-xl) *:min-w-0 lg:grid-cols-[minmax(260px,1fr)_3fr]">
     <aside>

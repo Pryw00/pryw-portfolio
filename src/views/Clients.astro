@@ -2,14 +2,39 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ClientGrid from '../components/ClientGrid.astro';
 import { getClients } from '../data/work';
-import { getLangFromUrl, useTranslations } from '../i18n/ui';
+import { getLangFromUrl, useTranslations, path } from '../i18n/ui';
+import { abs, pageNode, sectionCrumbs, PERSON_ID } from '../data/schema';
 
-const t = useTranslations(getLangFromUrl(Astro.url));
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
 const clients = await getClients();
+
+const pageTitle = `${t('clients.title')} — Wilson Yépez @Pryw00`;
+const schema = [
+  pageNode('CollectionPage', lang, abs(path('clients', lang)), pageTitle, t('clients.lead'), {
+    about: { '@id': PERSON_ID },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: clients.length,
+      itemListElement: clients.map((c, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        item: {
+          '@type': 'WebSite',
+          name: c.name,
+          ...(c.status !== 'archived' && { url: c.url }),
+          creator: { '@id': PERSON_ID },
+        },
+      })),
+    },
+  }),
+  sectionCrumbs(lang, 'clients', t('clients.title')),
+];
 ---
 <BaseLayout
-  title={`${t('clients.title')} — Wilson Yépez @Pryw00`}
+  title={pageTitle}
   description={t('clients.lead')}
+  schema={schema}
 >
   <section class="wrap pt-[calc(var(--header-h)+var(--space-lg))] pb-(--space-xl)" aria-labelledby="clients-heading">
     <header class="mb-(--space-lg)">

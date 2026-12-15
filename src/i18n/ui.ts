@@ -12,6 +12,8 @@ export const routes = {
   projects: { es: '/proyectos', en: '/en/projects' },
   clients:  { es: '/clientes',  en: '/en/clients' },
   about:    { es: '/about',     en: '/en/about' },
+  privacy:  { es: '/privacidad', en: '/en/privacy' },
+  legal:    { es: '/aviso-legal', en: '/en/legal' },
 } as const;
 export type RouteKey = keyof typeof routes;
 
@@ -36,8 +38,10 @@ export function alternatePath(url: URL, target: Lang): string {
 
 export const ui = {
   es: {
-    'meta.title': 'Wilson Yépez — Tech Web Alchimist',
-    'meta.description': 'Desarrollador Web, Tech Alquimist y Gamer. Creando plataformas de impacto desde Quito, Ecuador.',
+    'meta.title': 'Wilson Yépez — Desarrollador Web | Tech Web Alchemist',
+    'meta.description': 'Wilson Yépez (@Pryw00), desarrollador web e ingeniero en sistemas en Quito, Ecuador. Sitios, videojuegos y apps para instituciones, artistas y marcas.',
+    'meta.aboutDescription': 'Wilson Yépez: ingeniero en sistemas, magíster en computación y experto en ciberseguridad. Experiencia, formación y tecnologías que uso.',
+    'meta.ogAlt': 'Wilson Yépez — Desarrollador web y Tech Web Alchemist',
     'skip': 'Saltar al contenido',
 
     'nav.home': 'Inicio',
@@ -60,7 +64,7 @@ export const ui = {
 
     'home.manifesto': '(01) Manifiesto',
     'home.manifestoText':
-      'Soy Wilson — ingeniero en sistemas, magíster en computación, experto en ciberseguridad y gamer. Mezclo código, diseño y juego para construir plataformas de impacto para gobiernos, galerías, artistas, fundaciones y marcas.',
+      'Soy Wilson Yépez, desarrollador web en Quito. Ingeniero en sistemas, magíster en computación y experto en ciberseguridad. Mezclo código, diseño y juego. Creo plataformas para gobiernos, galerías, artistas, fundaciones y marcas.',
     'home.stat.projects': 'Desarrollos propios',
     'home.stat.clients': 'Sitios para clientes',
     'home.stat.skills': 'Tecnologías',
@@ -123,6 +127,10 @@ export const ui = {
     'footer.social': 'Redes',
     'footer.map': 'Mapa',
     'footer.made': 'Hecho a mano con Astro + GSAP',
+    'footer.contact': 'Contacto',
+    'footer.privacy': 'Privacidad',
+    'footer.legal': 'Aviso legal',
+    'footer.legalNav': 'Enlaces legales',
 
     'status.archived': 'Histórico · fuera de línea',
     'status.filter': 'Histórico',
@@ -146,8 +154,10 @@ export const ui = {
     'cursor.write': 'Escribir',
   },
   en: {
-    'meta.title': 'Wilson Yépez — Tech Web Alchemist',
-    'meta.description': 'Web developer, tech alchemist and gamer. Building high-impact platforms from Quito, Ecuador, for clients in the US and Latin America.',
+    'meta.title': 'Wilson Yépez — Web Developer | Tech Web Alchemist',
+    'meta.description': 'Wilson Yépez (@Pryw00), web developer and systems engineer in Quito, Ecuador. Websites, games and apps for clients in the US and Latin America.',
+    'meta.aboutDescription': 'Wilson Yépez: systems engineer, M.Sc. in computing and cybersecurity specialist. Experience, education and the tech stack I work with.',
+    'meta.ogAlt': 'Wilson Yépez — Web developer and Tech Web Alchemist',
     'skip': 'Skip to content',
 
     'nav.home': 'Home',
@@ -170,7 +180,7 @@ export const ui = {
 
     'home.manifesto': '(01) Manifesto',
     'home.manifestoText':
-      "I'm Wilson — systems engineer, M.Sc. in computing, cybersecurity specialist and gamer. I blend code, design and play to build high-impact platforms for governments, galleries, artists, foundations and brands.",
+      "I'm Wilson Yépez, a web developer in Quito. Systems engineer, M.Sc. in computing and cybersecurity specialist. I blend code, design and play. I build platforms for governments, galleries, artists, foundations and brands.",
     'home.stat.projects': 'In-house builds',
     'home.stat.clients': 'Client websites',
     'home.stat.skills': 'Technologies',
@@ -233,6 +243,10 @@ export const ui = {
     'footer.social': 'Social',
     'footer.map': 'Sitemap',
     'footer.made': 'Handmade with Astro + GSAP',
+    'footer.contact': 'Contact',
+    'footer.privacy': 'Privacy',
+    'footer.legal': 'Legal notice',
+    'footer.legalNav': 'Legal links',
 
     'status.archived': 'Archive · offline',
     'status.filter': 'Archive',

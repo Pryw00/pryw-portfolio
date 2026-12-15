@@ -94,6 +94,7 @@ const linkClass =
         >
         <a href={path("clients", lang)} class={linkClass}>{t("nav.clients")}</a>
         <a href={path("about", lang)} class={linkClass}>{t("nav.about")}</a>
+        <a href="#contacto" class={linkClass}>{t("footer.contact")}</a>
       </nav>
     </div>
 
@@ -102,6 +103,10 @@ const linkClass =
     >
       <span>© {new Date().getFullYear()} {profile.name} / {profile.handle}</span
       >
+      <nav aria-label={t("footer.legalNav")} class="flex gap-x-6">
+        <a href={path("privacy", lang)} class="transition-colors duration-180 ease-out hover:text-accent">{t("footer.privacy")}</a>
+        <a href={path("legal", lang)} class="transition-colors duration-180 ease-out hover:text-accent">{t("footer.legal")}</a>
+      </nav>
       <span>{t("footer.made")} · {profile.location}</span>
     </div>
   </div>

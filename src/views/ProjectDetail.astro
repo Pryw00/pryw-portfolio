@@ -5,6 +5,7 @@ import { render } from 'astro:content';
 import type { getProjects } from '../data/work';
 import { getLangFromUrl, useTranslations, path, projectPath } from '../i18n/ui';
 import { toGallery, lightboxData } from '../data/gallery';
+import { abs, breadcrumbs, pageNode, PERSON_ID } from '../data/schema';
 
 type Project = Awaited<ReturnType<typeof getProjects>>[number];
 
@@ -45,10 +46,44 @@ const facts = [
   { label: t('project.year'), value: year },
   { label: t('project.role'), value: role },
 ];
+
+// Short description for <meta> (≤160 chars, cut at a word); the page shows the full text
+const metaDescription =
+  description.length <= 160 ? description : description.slice(0, 157).replace(/\s+\S*$/, '').replace(/[,;:.]$/, '') + '…';
+const pageTitle = `${title} — Wilson Yépez @Pryw00`;
+const url = abs(projectPath(project.slug, lang));
+const workType = kind === 'web' ? 'WebSite' : kind === 'game' ? 'VideoGame' : 'SoftwareApplication';
+const schema = [
+  pageNode('WebPage', lang, url, pageTitle, metaDescription, {
+    mainEntity: { '@id': `${url}#work` },
+  }),
+  {
+    '@type': workType,
+    '@id': `${url}#work`,
+    name: title,
+    description,
+    inLanguage: lang === 'en' ? 'en-US' : 'es-EC',
+    dateCreated: year,
+    creator: { '@id': PERSON_ID },
+    author: { '@id': PERSON_ID },
+    keywords: stack.join(', '),
+    ...(kind !== 'web' && { applicationCategory: kind === 'game' ? 'GameApplication' : 'MobileApplication' }),
+    ...(visitUrl && { url: visitUrl, sameAs: visitUrl }),
+    ...(archived && archiveUrl && { archivedAt: archiveUrl }),
+    ...(gallery.length > 0 && { image: gallery.map((g) => abs(g.src)) }),
+  },
+  breadcrumbs(lang, [
+    [t('work.title'), path('projects', lang)],
+    [title, projectPath(project.slug, lang)],
+  ]),
+];
 ---
 <BaseLayout
-  title={`${title} — Wilson Yépez @Pryw00`}
-  description={description}
+  title={pageTitle}
+  description={metaDescription}
+  ogImage={gallery[0]?.src}
+  ogType="article"
+  schema={schema}
 >
   <section class="art-host relative isolate flex min-h-[88svh] overflow-hidden text-ink" data-color={color} data-hero aria-labelledby="project-title">
     <div class="absolute inset-0 -z-2 bg-c" transition:name={`project-${project.slug}`}></div>

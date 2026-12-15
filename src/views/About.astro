@@ -3,17 +3,30 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SkillsMarquee from '../components/SkillsMarquee.astro';
 import { getProfile } from '../data/profile';
 import { colorFor } from '../data/palette';
-import { getLangFromUrl, useTranslations } from '../i18n/ui';
+import { getLangFromUrl, useTranslations, path } from '../i18n/ui';
+import { abs, pageNode, sectionCrumbs, PERSON_ID } from '../data/schema';
 import Portrait from '../components/Portrait.astro';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const profile = getProfile(lang);
 const rowClass = 'grid grid-cols-1 gap-x-4 py-[0.35rem] md:grid-cols-[11rem_1fr]';
+
+const pageTitle = `${t('nav.about')} — Wilson Yépez @Pryw00`;
+const schema = [
+  pageNode('ProfilePage', lang, abs(path('about', lang)), pageTitle, t('meta.aboutDescription'), {
+    mainEntity: { '@id': PERSON_ID },
+    about: { '@id': PERSON_ID },
+    mentions: profile.experience.map((e) => ({ '@type': 'Organization', name: e.company })),
+  }),
+  sectionCrumbs(lang, 'about', t('nav.about')),
+];
 ---
 <BaseLayout
-  title={`${t('nav.about')} — Wilson Yépez @Pryw00`}
-  description={`${profile.title}. ${profile.bio}`}
+  title={pageTitle}
+  description={t('meta.aboutDescription')}
+  ogType="profile"
+  schema={schema}
 >
   <!-- Intro -->
   <section class="wrap pt-[calc(var(--header-h)+var(--space-lg))] pb-(--space-xl)" data-hero aria-labelledby="about-heading">

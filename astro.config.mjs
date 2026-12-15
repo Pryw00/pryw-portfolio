@@ -7,7 +7,9 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://pryw00.dev',
+  site: 'https://pryw.dev',
+  // URLs without a trailing slash: matches internal links, canonicals and the sitemap
+  trailingSlash: 'never',
   integrations: [
     sitemap({ i18n: { defaultLocale: 'es', locales: { es: 'es-EC', en: 'en-US' } } }),
     mdx(),

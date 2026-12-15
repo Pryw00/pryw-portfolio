@@ -8,6 +8,7 @@ import Portrait from '../components/Portrait.astro';
 import { getProfile } from '../data/profile';
 import { getProjects, getClients, getFeaturedClients } from '../data/work';
 import { getLangFromUrl, useTranslations, path } from '../i18n/ui';
+import { abs, pageNode, PERSON_ID } from '../data/schema';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -23,8 +24,17 @@ const stats = [
   { value: clients.length, label: t('home.stat.clients') },
   { value: profile.skills.length, label: t('home.stat.skills') },
 ];
+
+const url = abs(path('home', lang));
+const schema = [
+  pageNode('ProfilePage', lang, url, t('meta.title'), t('meta.description'), {
+    mainEntity: { '@id': PERSON_ID },
+    about: { '@id': PERSON_ID },
+    mentions: projects.map((p) => ({ '@type': 'CreativeWork', name: p.data.title, url: abs(`${path('projects', lang)}/${p.slug}`) })),
+  }),
+];
 ---
-<BaseLayout description={profile.bio}>
+<BaseLayout ogType="profile" schema={schema}>
   <Hero name={profile.name} tagline={profile.tagline} location={profile.location} />
 
   <!-- Manifesto -->

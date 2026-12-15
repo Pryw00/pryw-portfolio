@@ -33,8 +33,8 @@ const localized = {
   es: {
     title:
       "Ingeniero en Sistemas Computacionales · Magíster en Computación · Experto en Ciberseguridad",
-    tagline: "Tech Web Alchimist",
-    bio: "Desarrollador Web, Tech Alquimist y Gamer. Creo código para construir plataformas de impacto, innovadoras e intuitivas. He trabajado creando soluciones frescas y eficientes para instituciones de gobierno, corporaciones, políticos, galerías de arte, artistas, fundaciones, restaurantes.",
+    tagline: "Tech Web Alchemist",
+    bio: "Desarrollador web, tech alquimista y gamer. Escribo código para crear plataformas de impacto, innovadoras e intuitivas. He creado soluciones frescas y eficientes para gobiernos, empresas, políticos, galerías de arte, artistas, fundaciones y restaurantes.",
     education: [
       {
         degree: "Maestría en Computación con mención en Ciberseguridad",

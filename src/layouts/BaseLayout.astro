@@ -11,12 +11,16 @@ import Footer from "../components/Footer.astro";
 import Cursor from "../components/Cursor.astro";
 import Lightbox from "../components/Lightbox.astro";
 import { getLangFromUrl, useTranslations, alternatePath } from "../i18n/ui";
+import { abs, siteGraph, type SchemaNode } from "../data/schema";
 
 interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
+  ogType?: "website" | "article" | "profile";
   canonicalUrl?: string;
+  /** Page-specific JSON-LD nodes, added to the site-wide WebSite + Person graph */
+  schema?: SchemaNode[];
 }
 
 const lang = getLangFromUrl(Astro.url);
@@ -26,15 +30,23 @@ const {
   title = t("meta.title"),
   description = t("meta.description"),
   ogImage = "/images/og-default.jpg",
+  ogType = "website",
   canonicalUrl,
+  schema = [],
 } = Astro.props;
 
-const siteUrl = "https://pryw00.dev";
-const canonical = canonicalUrl ?? new URL(Astro.url.pathname, siteUrl).href;
+const canonical = canonicalUrl ?? abs(Astro.url.pathname);
 const alternates = {
-  es: new URL(alternatePath(Astro.url, "es"), siteUrl).href,
-  en: new URL(alternatePath(Astro.url, "en"), siteUrl).href,
+  es: abs(alternatePath(Astro.url, "es")),
+  en: abs(alternatePath(Astro.url, "en")),
 };
+const ogImageUrl = abs(ogImage);
+const isDefaultOg = ogImage === "/images/og-default.jpg";
+
+const jsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [...siteGraph(lang), ...schema],
+}).replace(/</g, "\\u003c");
 ---
 
 <!doctype html>
@@ -45,10 +57,14 @@ const alternates = {
     <meta name="theme-color" content="#0B0B0C" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="author" content="Wilson Yépez" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="es" href={alternates.es} />
     <link rel="alternate" hreflang="en" href={alternates.en} />
     <link rel="alternate" hreflang="x-default" href={alternates.es} />
+    <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
     <link
       rel="preload"
       href="/fonts/403-doshi.woff2"
@@ -56,27 +72,45 @@ const alternates = {
       type="font/woff2"
       crossorigin
     />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 
     <!-- Open Graph -->
+    <meta property="og:site_name" content="Wilson Yépez — @Pryw00" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={ogImage} />
+    <meta property="og:image" content={ogImageUrl} />
+    {
+      isDefaultOg && (
+        <>
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          <meta property="og:image:type" content="image/jpeg" />
+        </>
+      )
+    }
+    <meta property="og:image:alt" content={t("meta.ogAlt")} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:locale" content={lang === "en" ? "en_US" : "es_EC"} />
+    <meta property="og:locale:alternate" content={lang === "en" ? "es_EC" : "en_US"} />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={t("meta.ogAlt")} />
+
+    <!-- Structured data (schema.org) -->
+    <script is:inline type="application/ld+json" set:html={jsonLd} />
 
     <script
       defer
       data-workspace="67dda03d8645807df9d6f607"
-      src="https://cdn.jsdelivr.net/npm/litlyx-js@latest/browser/litlyx.js"
+      src="https://cdn.jsdelivr.net/npm/litlyx-js@1.4.0/browser/litlyx.js"
     ></script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <meta name="generator" content={Astro.generator} />
     <ClientRouter />
   </head>
