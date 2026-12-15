@@ -1,0 +1,18 @@
+---
+import { seeded } from './rand';
+
+interface Props { seed: string }
+const rand = seeded(Astro.props.seed);
+
+// Two candidates compared across axes
+const bars = Array.from({ length: 7 }, (_, i) => ({ i, a: 0.3 + rand() * 0.7, b: 0.3 + rand() * 0.7 }));
+---
+<g>
+  {bars.map((b) => (
+    <g transform={`translate(${40 + b.i * 48} 340)`}>
+      <rect class="origin-bottom animate-grow [transform-box:fill-box]" x="0" y={-b.a * 260} width="18" height={b.a * 260} fill="currentColor" style={`animation-delay:${b.i * 0.08}s`} />
+      <rect class="origin-bottom animate-grow [transform-box:fill-box]" x="21" y={-b.b * 260} width="18" height={b.b * 260} stroke="currentColor" stroke-width="2" style={`animation-delay:${b.i * 0.08 + 0.04}s`} />
+    </g>
+  ))}
+  <line x1="30" y1="342" x2="370" y2="342" stroke="currentColor" stroke-width="2" />
+</g>

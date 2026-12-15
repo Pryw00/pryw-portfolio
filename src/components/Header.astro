@@ -1,5 +1,6 @@
 ---
 import { getLangFromUrl, useTranslations, path, alternatePath, type Lang } from '../i18n/ui';
+import { contact } from '../data/contact';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -98,7 +99,7 @@ const isActive = (href: string) =>
       </ul>
     </nav>
     <div class="mono flex flex-wrap gap-x-(--space-md) gap-y-(--space-sm)">
-      <a class="inline-flex min-h-11 items-center" href="mailto:pryw95@gmail.com">pryw95@gmail.com</a>
+      <a class="inline-flex min-h-11 items-center" href="#contacto" data-contact="mail" data-v={contact.email.sealed}>{contact.email.masked}</a>
       <a class="inline-flex min-h-11 items-center" href="https://github.com/Pryw00" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       <a class="inline-flex min-h-11 items-center" href="https://linkedin.com/in/pryw00" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
     </div>

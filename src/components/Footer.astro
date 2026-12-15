@@ -1,5 +1,6 @@
 ---
 import { getProfile } from "../data/profile";
+import { contact } from "../data/contact";
 import { getLangFromUrl, useTranslations, path } from "../i18n/ui";
 
 const lang = getLangFromUrl(Astro.url);
@@ -11,7 +12,8 @@ const socials = [
   { label: "LinkedIn", href: profile.contact.linkedin },
   {
     label: "WhatsApp",
-    href: `https://wa.me/${profile.contact.phone.replace(/\D/g, "")}`,
+    href: "#contacto",
+    sealed: contact.whatsapp.sealed,
   },
 ];
 
@@ -27,7 +29,9 @@ const linkClass =
     <p class="eyebrow">{t("footer.eyebrow")}</p>
 
     <a
-      href={`mailto:${profile.contact.email}`}
+      href="#contacto"
+      data-contact="mail"
+      data-v={contact.email.sealed}
       class="group/cta mt-(--space-sm) mb-(--space-lg) flex items-start gap-[0.1em] font-art text-giant leading-[0.85] font-normal tracking-[-0.02em] [transition:color_450ms_var(--ease-out)] hover:text-accent"
       data-cursor={t("cursor.write")}
     >
@@ -45,19 +49,22 @@ const linkClass =
         <span class="mono mb-2 text-soft">{t("footer.email")}</span>
         <button
           class="js-copy inline-flex min-h-11 items-center gap-3 text-left text-[clamp(1.1rem,2.4vw,1.6rem)] break-all transition-colors duration-180 ease-out hover:text-accent"
-          data-copy={profile.contact.email}
+          data-contact="copy"
+          data-v={contact.email.sealed}
           data-copied={t("footer.copied")}
           data-label={t("footer.copy")}
         >
-          <span>{profile.contact.email}</span>
+          <span>{contact.email.masked}</span>
           <span
             class="copy-hint mono rounded-full border border-line px-2 py-[0.2rem] break-normal text-soft"
             aria-hidden="true">{t("footer.copy")}</span
           >
         </button>
         <a
-          href={`tel:${profile.contact.phone.replace(/\s/g, "")}`}
-          class={linkClass}>{profile.contact.phone}</a
+          href="#contacto"
+          data-contact="tel"
+          data-v={contact.phone.sealed}
+          class={linkClass}>{contact.phone.masked}</a
         >
       </div>
 
@@ -67,6 +74,8 @@ const linkClass =
           socials.map((s) => (
             <a
               href={s.href}
+              data-contact={s.sealed ? "wa" : undefined}
+              data-v={s.sealed}
               class={linkClass}
               target="_blank"
               rel="noopener noreferrer"
@@ -100,21 +109,3 @@ const linkClass =
   <!-- <div class="-mb-[0.12em] text-center font-art text-[34vw] leading-[0.75] font-normal tracking-[-0.07em] text-transparent select-none [-webkit-text-stroke:1px_var(--color-line)]" aria-hidden="true">PRYW</div> -->
 </footer>
 
-<script>
-  document.addEventListener("astro:page-load", () => {
-    document.querySelectorAll<HTMLButtonElement>(".js-copy").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        const label = btn.querySelector(".copy-hint");
-        try {
-          await navigator.clipboard.writeText(btn.dataset.copy ?? "");
-          if (label) label.textContent = btn.dataset.copied ?? "";
-        } catch {
-          window.location.href = `mailto:${btn.dataset.copy}`;
-        }
-        setTimeout(() => {
-          if (label) label.textContent = btn.dataset.label ?? "";
-        }, 1800);
-      });
-    });
-  });
-</script>

@@ -1,5 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { artSchema } from './components/art/schema';
 
 const blockColor = z.enum(['orange', 'lime', 'blue', 'yellow', 'pink', 'purple', 'cyan', 'red', 'cream']);
 
@@ -29,7 +30,9 @@ const projects = defineCollection({
     order: z.number(),
     credit: z.string().default('Diseño y desarrollo web por Wilson Yépez / @Pryw00'),
     color: blockColor.default('purple'),
-    art: z.enum(['pixel', 'bars', 'shield', 'waves', 'dots']).default('dots'),
+    // Tile / hero artwork: generative variant name, or { type: pixels | image, … } — see components/art/schema.ts.
+    // Write it in one language file only; the other inherits it (data/work.ts). Default: dots.
+    art: artSchema.optional(),
     year: z.string(),
     kind: z.enum(['web', 'game', 'app']),
     stack: z.array(z.string()).default([]),

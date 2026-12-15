@@ -1,0 +1,32 @@
+---
+import { seeded } from './rand';
+
+interface Props { seed: string }
+const rand = seeded(Astro.props.seed);
+
+// Retro-gaming invader sprite (11 × 8)
+const sprite = [
+  '00100000100',
+  '00010001000',
+  '00111111100',
+  '01101110110',
+  '11111111111',
+  '10111111101',
+  '10100000101',
+  '00011011000',
+];
+const pixels = sprite.flatMap((row, y) =>
+  [...row].map((v, x) => (v === '1' ? { x, y, d: (x + y) * 0.06 } : null)).filter(Boolean),
+) as { x: number; y: number; d: number }[];
+const stars = Array.from({ length: 26 }, () => ({ x: rand() * 400, y: rand() * 400, d: rand() * 3 }));
+---
+<g>
+  {stars.map((st) => <rect class="animate-blink" x={st.x} y={st.y} width="3" height="3" fill="currentColor" style={`animation-delay:${st.d}s`} />)}
+  <g class="animate-float" transform="translate(79 110)">
+    {pixels.map((p) => (
+      <rect class="origin-center animate-pop [transform-box:fill-box]" x={p.x * 22} y={p.y * 22} width="21" height="21" fill="currentColor" style={`animation-delay:${p.d}s`} />
+    ))}
+  </g>
+  <rect x="0" y="330" width="400" height="4" fill="currentColor" opacity="0.4" />
+  <rect class="animate-scan" x="0" y="0" width="400" height="6" fill="currentColor" opacity="0.18" />
+</g>

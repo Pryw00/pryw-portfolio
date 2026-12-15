@@ -1,0 +1,29 @@
+---
+import { seeded } from './rand';
+
+interface Props { seed: string }
+const rand = seeded(Astro.props.seed);
+
+// Map grid with a few "available" pins
+const dots = [] as { x: number; y: number; r: number; pin: boolean; d: number }[];
+for (let y = 0; y < 14; y++) {
+  for (let x = 0; x < 14; x++) {
+    const cx = 30 + x * 26.5;
+    const cy = 30 + y * 26.5;
+    const inside = Math.hypot(cx - 200 + Math.sin(y) * 20, cy - 210) < 170 - rand() * 30;
+    if (inside) dots.push({ x: cx, y: cy, r: 2.6, pin: rand() > 0.94, d: rand() * 2 });
+  }
+}
+---
+<g>
+  {dots.map((d) =>
+    d.pin ? (
+      <g transform={`translate(${d.x} ${d.y})`}>
+        <circle r="7" fill="currentColor" />
+        <circle class="origin-center animate-ring [transform-box:fill-box]" r="7" stroke="currentColor" stroke-width="2" style={`animation-delay:${d.d}s`} />
+      </g>
+    ) : (
+      <circle class="animate-blink-soft opacity-55" cx={d.x} cy={d.y} r={d.r} fill="currentColor" style={`animation-delay:${d.d}s`} />
+    ),
+  )}
+</g>

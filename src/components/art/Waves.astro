@@ -1,0 +1,23 @@
+---
+import { seeded } from './rand';
+
+interface Props { seed: string }
+const rand = seeded(Astro.props.seed);
+
+// Topographic contour lines
+const waves = Array.from({ length: 11 }, (_, i) => {
+  const y = 60 + i * 28;
+  const amp = 10 + rand() * 22;
+  const ph = rand() * 200;
+  return `M -20 ${y} C ${80 + ph / 4} ${y - amp}, ${160 - ph / 5} ${y + amp}, 220 ${y} S ${360 + ph / 6} ${y - amp}, 440 ${y}`;
+});
+---
+<g>
+  {waves.map((d, i) => (
+    <path class="animate-draw [stroke-dasharray:1] [stroke-dashoffset:1]" d={d} stroke="currentColor" stroke-width={i % 3 === 0 ? 3 : 1.5} pathLength="1" style={`animation-delay:${i * 0.12}s`} />
+  ))}
+  <g class="animate-float" transform="translate(250 150)">
+    <circle r="16" fill="currentColor" />
+    <circle class="origin-center animate-ring [transform-box:fill-box]" r="16" stroke="currentColor" stroke-width="2" />
+  </g>
+</g>

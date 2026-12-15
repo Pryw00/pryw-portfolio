@@ -1,0 +1,124 @@
+---
+title: "Capibaya"
+description: "Juego de mascota virtual estilo Tamagotchi: cuidas a una capibara pixel-art, la alimentas, la bañas, la vistes y juegas con ella en seis minijuegos. Hecho en Godot 4 y publicado en la web como app instalable."
+role: "Diseño de juego, pixel art y desarrollo en Godot"
+images:
+  - src: "/images/projects/capibaya/01.jpg"
+    caption: "Casa: estadísticas de hambre, felicidad, energía y limpieza"
+  - src: "/images/projects/capibaya/02.jpg"
+    caption: "Minijuego: Atrapa la fruta"
+  - src: "/images/projects/capibaya/03.jpg"
+    caption: "Minijuego: Baile"
+  - src: "/images/projects/capibaya/04.jpg"
+    caption: "Menú de minijuegos"
+  - src: "/images/projects/capibaya/05.jpg"
+    caption: "Tienda: comida, juguetes y ropa"
+  - src: "/images/projects/capibaya/06.jpg"
+    caption: "Cuartos para desbloquear"
+  - src: "/images/projects/capibaya/07.jpg"
+    caption: "Pantalla de carga"
+liveUrl: "https://capibara.pryw.dev"
+order: 1
+featured: 1
+color: "cyan"
+art:
+  type: pixels
+  # # sólido · + medio tono · - tono claro · . vacío. Un bloque por cuadro.
+  # Cuadros: reposo (dura 10 pasos) y parpadeo (1 paso).
+  frames:
+    - |
+      .......................##...........
+      ...............###....#--#..........
+      ..............#---#...#--+#.........
+      .............#--+-######+-#.........
+      .............#-+++------###.........
+      .............#--+----------##.......
+      ..............#--------------##.....
+      ..............#----------------#....
+      .............#------------------#...
+      .............#-------------------#..
+      ............#--------------------#..
+      ............#-----------------++--#.
+      ..........###-------##-------++++-#.
+      ........##----------###------+++++-#
+      .......#---------..-###-----+++++++#
+      ......#----------..--------+++#+#++#
+      .....#---------------------++++++++#
+      .....#--------------------+++++#+++#
+      ....#---------------------+++++#+++#
+      ....#---------------------++++#+#+#.
+      ...#-----------------------+++++++#.
+      ...#-----------------#------++++##..
+      ...#------------------###----###....
+      ...#---------------------####.......
+      ...#---------------------#..........
+      ...#---------#----------+#..........
+      ...#---------+#---------#...........
+      ....#+--------#---------#...........
+      ###.#---------#-----#--#.......###..
+      ###..#+-------+#-----##-#......###..
+      .+..#.#-------++#--++#-++#...#..+...
+      +++.+..###---+++#-+++#+++#...+.+++..
+      .+.+++++++######+#+++####++++++.+...
+      ++++++++++++++++++###+++++++++++++..
+      .++++++++++++++++++++++++++++++++...
+    - |
+      .......................##...........
+      ...............###....#--#..........
+      ..............#---#...#--+#.........
+      .............#--+-######+-#.........
+      .............#-+++------###.........
+      .............#--+----------##.......
+      ..............#--------------##.....
+      ..............#----------------#....
+      .............#------------------#...
+      .............#-------------------#..
+      ............#--------------------#..
+      ............#-----------------++--#.
+      ..........###----------------++++-#.
+      ........##-------------------+++++-#
+      .......#---------..-####----+++++++#
+      ......#----------..--------+++#+#++#
+      .....#---------------------++++++++#
+      .....#--------------------+++++#+++#
+      ....#---------------------+++++#+++#
+      ....#---------------------++++#+#+#.
+      ...#-----------------------+++++++#.
+      ...#-----------------#------++++##..
+      ...#------------------###----###....
+      ...#---------------------####.......
+      ...#---------------------#..........
+      ...#---------#----------+#..........
+      ...#---------+#---------#...........
+      ....#+--------#---------#...........
+      ###.#---------#-----#--#.......###..
+      ###..#+-------+#-----##-#......###..
+      .+..#.#-------++#--++#-++#...#..+...
+      +++.+..###---+++#-+++#+++#...+.+++..
+      .+.+++++++######+#+++####++++++.+...
+      ++++++++++++++++++###+++++++++++++..
+      .++++++++++++++++++++++++++++++++...
+  hold: [10, 1]
+  fps: 4
+  motion: float
+  scale: 0.66
+year: "2026"
+kind: "game"
+stack: [Godot 4, GDScript, Pixel art, PWA]
+size: "tall"
+---
+
+Capibaya es una mascota virtual al estilo de los Tamagotchi: una capibara pixel-art que vive en tu navegador y depende de ti. Abres una caja, sale tu capibara, le pones nombre y desde ahí hay que cuidarla: darle de comer, bañarla, hacerla dormir y jugar con ella, atento a sus barras de hambre, felicidad, energía y limpieza. Si la descuidas demasiado, se escapa de casa.
+
+Jugar da monedas y récords, en seis minijuegos:
+
+- **Atrapa la fruta**: recoger la fruta que cae y esquivar las piedras.
+- **Baile**: seguir las flechas al ritmo.
+- **Ping-pong**: devolver la pelota.
+- **Memoria**: encontrar las parejas.
+- **2048**: unir fichas hasta la más alta.
+- **Luces**: repetir la secuencia.
+
+Con las monedas se compran comida, juguetes y ropa en la tienda, y se desbloquean cuartos nuevos (jardín, playa, termas y disco) que además se pueden decorar. La capibara sube de nivel y el progreso se guarda en el dispositivo.
+
+El juego está hecho en **Godot 4** y se exporta a la web. Funciona en el navegador del móvil o del computador y se puede instalar como app (PWA).

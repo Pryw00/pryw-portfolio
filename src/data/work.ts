@@ -13,11 +13,12 @@ export async function getProjects(lang: Lang) {
     .sort((a, b) => a.data.order - b.data.order)
     .map((entry) => {
       const slug = slugOf(entry.id);
-      // featured / liveUrl / links / images only need to be written in one language's file;
+      // art / featured / liveUrl / links / images only need to be written in one language's file;
       // the other language inherits them when its own value is empty.
       const twin = all.find((e) => e !== entry && slugOf(e.id) === slug)?.data;
       const data = {
         ...entry.data,
+        art: entry.data.art ?? twin?.art ?? 'dots',
         featured: entry.data.featured ?? twin?.featured,
         liveUrl: entry.data.liveUrl || twin?.liveUrl || undefined,
         links: entry.data.links.length ? entry.data.links : (twin?.links ?? []),

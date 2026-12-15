@@ -1,0 +1,20 @@
+---
+interface Props { seed: string }
+---
+<g>
+  <g opacity="0.25" stroke="currentColor" stroke-width="1">
+    {Array.from({ length: 11 }, (_, i) => <line x1={i * 40} y1="0" x2={i * 40} y2="400" />)}
+    {Array.from({ length: 11 }, (_, i) => <line x1="0" y1={i * 40} x2="400" y2={i * 40} />)}
+  </g>
+  {[1, 0.78, 0.56, 0.34].map((k, i) => (
+    <path
+      class="animate-shield"
+      style={`animation-delay:${i * 0.35}s; transform-origin: 200px 200px; transform: scale(${k})`}
+      d="M200 40 L330 90 C330 210 290 300 200 360 C110 300 70 210 70 90 Z"
+      stroke="currentColor"
+      stroke-width={3 / k}
+      fill={i === 3 ? 'currentColor' : 'none'}
+    />
+  ))}
+  <circle class="origin-[200px_200px] animate-orbit" cx="200" cy="200" r="175" stroke="currentColor" stroke-width="2" stroke-dasharray="4 14" />
+</g>

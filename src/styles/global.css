@@ -72,6 +72,12 @@
   --animate-orbit: spin 30s linear infinite;
   --animate-draw: draw 5s var(--ease-out) infinite alternate;
   --animate-ring: ring 2.2s ease-out infinite;
+  /* Project art: motion presets for logos (components/art/schema.ts) */
+  --animate-bob: bob 0.9s ease-in-out infinite;
+  --animate-sway: sway 3.5s ease-in-out infinite;
+  --animate-spin-slow: spin 18s linear infinite;
+  --animate-pulse-scale: pulse-scale 2.4s ease-in-out infinite;
+  --animate-rise: rise 5s ease-out infinite;
 }
 
 /* Colour of the current block (set by [data-color]) as utilities: bg-c, text-ink … */
@@ -377,6 +383,14 @@ html:not(.motion-ready) .marquee-track[data-marquee='reverse'] { animation-direc
 @keyframes scan { from { transform: translateY(-10px); } to { transform: translateY(410px); } }
 @keyframes grow { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
 @keyframes shield-pulse { 50% { opacity: 0.35; } }
+@keyframes bob { 50% { translate: 0 -4%; } }
+@keyframes sway { 0%, 100% { rotate: -4deg; } 50% { rotate: 4deg; } }
+@keyframes pulse-scale { 50% { scale: 1.06; } }
+@keyframes rise {
+  0% { translate: 0 30px; opacity: 0; }
+  20%, 70% { opacity: 1; }
+  100% { translate: 0 -90px; opacity: 0; }
+}
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @keyframes ring {
   from { transform: scale(1); opacity: 1; }

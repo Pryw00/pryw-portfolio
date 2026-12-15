@@ -1,5 +1,6 @@
 ---
 import { getLangFromUrl, useTranslations } from "../i18n/ui";
+import { contact } from "../data/contact";
 
 interface Props {
   name: string;
@@ -79,7 +80,9 @@ const disciplines = t("hero.tags").map((label, i) => ({
           data-magnetic>{t("hero.cta")}</a
         >
         <a
-          href="mailto:pryw95@gmail.com"
+          href="#contacto"
+          data-contact="mail"
+          data-v={contact.email.sealed}
           class="btn max-sm:flex-1 max-sm:justify-center"
           data-magnetic>{t("hero.talk")}</a
         >

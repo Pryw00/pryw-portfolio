@@ -1,5 +1,6 @@
 ---
 import ProjectArt from './ProjectArt.astro';
+import type { Art } from './art/schema';
 
 interface Props {
   /** Omit (and omit `lightbox`) to render a non-clickable tile */
@@ -11,7 +12,7 @@ interface Props {
   sub?: string;
   role?: string;
   color: string;
-  art?: 'pixel' | 'bars' | 'shield' | 'waves' | 'dots';
+  art?: Art;
   image?: string;
   imageAlt?: string;
   metaLeft: string;
@@ -61,7 +62,7 @@ const tagProps = href
         archivedLabel ? 'opacity-45' : 'opacity-90',
       ]}
     >
-      <ProjectArt variant={art} seed={href} />
+      <ProjectArt art={art} seed={href} />
     </div>
   )}
 
