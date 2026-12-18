@@ -1,49 +1,64 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import ClientGrid from '../components/ClientGrid.astro';
-import { getClients } from '../data/work';
-import { getLangFromUrl, useTranslations, path } from '../i18n/ui';
-import { abs, pageNode, sectionCrumbs, PERSON_ID } from '../data/schema';
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ClientGrid from "../components/ClientGrid.astro";
+import { getClients } from "../data/work";
+import { getLangFromUrl, useTranslations, path } from "../i18n/ui";
+import { abs, pageNode, sectionCrumbs, PERSON_ID } from "../data/schema";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const clients = await getClients();
 
-const pageTitle = `${t('clients.title')} — Wilson Yépez @Pryw00`;
+const pageTitle = `${t("clients.title")} — Wilson Yépez @prywdev`;
 const schema = [
-  pageNode('CollectionPage', lang, abs(path('clients', lang)), pageTitle, t('clients.lead'), {
-    about: { '@id': PERSON_ID },
-    mainEntity: {
-      '@type': 'ItemList',
-      numberOfItems: clients.length,
-      itemListElement: clients.map((c, i) => ({
-        '@type': 'ListItem',
-        position: i + 1,
-        item: {
-          '@type': 'WebSite',
-          name: c.name,
-          ...(c.status !== 'archived' && { url: c.url }),
-          creator: { '@id': PERSON_ID },
-        },
-      })),
+  pageNode(
+    "CollectionPage",
+    lang,
+    abs(path("clients", lang)),
+    pageTitle,
+    t("clients.lead"),
+    {
+      about: { "@id": PERSON_ID },
+      mainEntity: {
+        "@type": "ItemList",
+        numberOfItems: clients.length,
+        itemListElement: clients.map((c, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          item: {
+            "@type": "WebSite",
+            name: c.name,
+            ...(c.status !== "archived" && { url: c.url }),
+            creator: { "@id": PERSON_ID },
+          },
+        })),
+      },
     },
-  }),
-  sectionCrumbs(lang, 'clients', t('clients.title')),
+  ),
+  sectionCrumbs(lang, "clients", t("clients.title")),
 ];
 ---
-<BaseLayout
-  title={pageTitle}
-  description={t('clients.lead')}
-  schema={schema}
->
-  <section class="wrap pt-[calc(var(--header-h)+var(--space-lg))] pb-(--space-xl)" aria-labelledby="clients-heading">
+
+<BaseLayout title={pageTitle} description={t("clients.lead")} schema={schema}>
+  <section
+    class="wrap pt-[calc(var(--header-h)+var(--space-lg))] pb-(--space-xl)"
+    aria-labelledby="clients-heading"
+  >
     <header class="mb-(--space-lg)">
-      <p class="eyebrow">{t('clients.eyebrow')}</p>
-      <h1 id="clients-heading" class="heading-art mt-(--space-xs) flex items-start gap-[0.1em] text-(length:--text-giant)">
-        <span data-split>{t('clients.title')}</span>
-        <sup class="static mt-[0.8em] rounded-full align-super leading-[0.88] bg-accent px-[0.6rem] py-[0.3rem] font-mono text-[clamp(0.75rem,1.4vw,1rem)] tracking-normal text-bg uppercase" data-count={clients.length}>{clients.length}</sup>
+      <p class="eyebrow">{t("clients.eyebrow")}</p>
+      <h1
+        id="clients-heading"
+        class="heading-art mt-(--space-xs) flex items-start gap-[0.1em] text-(length:--text-giant)"
+      >
+        <span data-split>{t("clients.title")}</span>
+        <sup
+          class="static mt-[0.8em] rounded-full align-super leading-[0.88] bg-accent px-[0.6rem] py-[0.3rem] font-mono text-[clamp(0.75rem,1.4vw,1rem)] tracking-normal text-bg uppercase"
+          data-count={clients.length}
+        >
+          {clients.length}
+        </sup>
       </h1>
-      <p class="mt-(--space-md) max-w-[48ch] text-soft">{t('clients.lead')}</p>
+      <p class="mt-(--space-md) max-w-[48ch] text-soft">{t("clients.lead")}</p>
     </header>
 
     <ClientGrid clients={clients} />
@@ -51,6 +66,5 @@ const schema = [
 </BaseLayout>
 
 <script>
-  import '../scripts/filters';
+  import "../scripts/filters";
 </script>
-

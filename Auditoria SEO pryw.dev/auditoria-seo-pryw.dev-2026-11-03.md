@@ -53,7 +53,7 @@ No se usa <meta http-equiv="refresh">.
 
 ### Canonical apunta a otra URL [Fallo]
 
-Esta URL no es autorreferencial: el HTML declara <link rel="canonical"> hacia https://pryw00.dev/, distinta de la URL analizada (https://pryw.dev/). Esto es un error real salvo que sea intencionado (variante/duplicado de esa otra URL) — Google puede consolidar toda la señal de posicionamiento hacia esa URL y dejar de indexar o mostrar esta.
+Esta URL no es autorreferencial: el HTML declara <link rel="canonical"> hacia https://pryw.dev/, distinta de la URL analizada (https://pryw.dev/). Esto es un error real salvo que sea intencionado (variante/duplicado de esa otra URL) — Google puede consolidar toda la señal de posicionamiento hacia esa URL y dejar de indexar o mostrar esta.
 
 - Fuente: [Google Search Central: Consolidar URLs duplicadas con rel=canonical](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls?hl=es)
 
@@ -154,9 +154,9 @@ Se declara la codificación de caracteres (<meta charset> o Content-Type con cha
 5 de 5 atributos presentes.
 
 - [pass] og:title: Wilson Yépez — Tech Web Alchimist
-- [pass] og:description: Desarrollador Web, Tech Alquimist y Gamer. Creo código para construir plataformas de impacto, innovadoras e intuitivas. He trabajado creando soluciones frescas 
+- [pass] og:description: Desarrollador Web, Tech Alquimist y Gamer. Creo código para construir plataformas de impacto, innovadoras e intuitivas. He trabajado creando soluciones frescas
 - [pass] og:image: https://pryw.dev/images/og-default.jpg
-- [pass] og:url: https://pryw00.dev/
+- [pass] og:url: https://pryw.dev/
 - [pass] og:type: website
 
 - Fuente: [Meta: The Open Graph protocol](https://ogp.me/)
@@ -167,7 +167,7 @@ Se declara la codificación de caracteres (<meta charset> o Content-Type con cha
 
 - [pass] twitter:card: summary_large_image
 - [pass] twitter:title: Wilson Yépez — Tech Web Alchimist
-- [pass] twitter:description: Desarrollador Web, Tech Alquimist y Gamer. Creo código para construir plataformas de impacto, innovadoras e intuitivas. He trabajado creando soluciones frescas 
+- [pass] twitter:description: Desarrollador Web, Tech Alquimist y Gamer. Creo código para construir plataformas de impacto, innovadoras e intuitivas. He trabajado creando soluciones frescas
 - [pass] twitter:image: https://pryw.dev/images/og-default.jpg
 
 - Fuente: [X (Twitter): Cards markup](https://developer.x.com/en/docs/x-for-websites/cards/overview/markup)
@@ -374,7 +374,7 @@ nodos totales: 696
 2 de 2 orígenes de terceros que carga la página no tienen <link rel="preconnect"> ni "dns-prefetch" declarado: el navegador no puede adelantar la conexión DNS/TLS hasta que encuentra el primer recurso real de ese origen, añadiendo latencia.
 
 - [fail] cdn.jsdelivr.net: https://cdn.jsdelivr.net/npm/litlyx-js@latest/browser/litlyx.js
-- [fail] pryw00.dev: https://pryw00.dev/
+- [fail] pryw.dev: https://pryw.dev/
 
 - Fuente: [web.dev: Preconnect a orígenes requeridos](https://web.dev/articles/preconnect-and-dns-prefetch?hl=es)
 
@@ -577,7 +577,7 @@ Todos los códigos hreflang tienen formato válido (ej. es-ES, en, x-default).
 
 ### hreflang recíproco (muestra de 1 URL) [No evaluable]
 
-No se ha podido abrir la URL alternativa (https://pryw00.dev/) para comprobar la reciprocidad (código sin respuesta). No implica que haya un problema real.
+No se ha podido abrir la URL alternativa (https://pryw.dev/) para comprobar la reciprocidad (código sin respuesta). No implica que haya un problema real.
 
 - Fuente: [Google Search Central: hreflang para contenido localizado](https://developers.google.com/search/docs/specialty/international/localized-versions?hl=es)
 

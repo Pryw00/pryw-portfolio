@@ -2,13 +2,13 @@ import type { Lang } from "../i18n/ui";
 
 const shared = {
   name: "Wilson Yépez",
-  handle: "@Pryw00",
+  handle: "@prywdev",
   location: "Quito, Ecuador",
   contact: {
     email: "pryw95@gmail.com",
     phone: "+593 97 883 3504",
-    linkedin: "https://linkedin.com/in/pryw00",
-    github: "https://github.com/Pryw00",
+    linkedin: "https://linkedin.com/in/prywdev",
+    github: "https://github.com/prywdev",
   },
   skills: [
     "Java",

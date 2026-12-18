@@ -2,7 +2,7 @@
 
 Sitio estático en **Astro 7** + **Tailwind CSS v4**, bilingüe (ES en `/`, EN en `/en/`), con animaciones GSAP + Lenis. Se despliega con Docker (nginx) en Dokploy.
 
-Sitio en producción: <https://pryw00.dev>
+Sitio en producción: <https://pryw.dev>
 
 ## Características
 
@@ -14,14 +14,14 @@ Sitio en producción: <https://pryw00.dev>
 
 ## Stack
 
-| Área        | Tecnología                                              |
-| :---------- | :------------------------------------------------------ |
+| Área        | Tecnología                                               |
+| :---------- | :------------------------------------------------------- |
 | Framework   | Astro 7 (estático) + `@astrojs/mdx` + `@astrojs/sitemap` |
-| Estilos     | Tailwind CSS v4 (`@tailwindcss/vite`)                   |
-| Animación   | GSAP, Lenis                                             |
-| Tipografías | Fontsource (Archivo, Inter, JetBrains Mono) + 403 DOSHI |
-| Utilidades  | Playwright (capturas de clientes)                       |
-| Despliegue  | Docker + nginx, Dokploy                                 |
+| Estilos     | Tailwind CSS v4 (`@tailwindcss/vite`)                    |
+| Animación   | GSAP, Lenis                                              |
+| Tipografías | Fontsource (Archivo, Inter, JetBrains Mono) + 403 DOSHI  |
+| Utilidades  | Playwright (capturas de clientes)                        |
+| Despliegue  | Docker + nginx, Dokploy                                  |
 
 ## Estructura
 
@@ -52,13 +52,13 @@ Sitio en producción: <https://pryw00.dev>
 
 ## Comandos
 
-| Comando               | Acción                                                          |
-| :-------------------- | :-------------------------------------------------------------- |
-| `npm install`         | Instala dependencias                                            |
-| `npm run dev`         | Servidor local en `localhost:4321`                              |
-| `npm run build`       | Genera el sitio en `./dist/`                                    |
-| `npm run preview`     | Sirve `./dist/` localmente                                      |
-| `npm run screenshots` | Captura los sitios de clientes en `public/images/clients/`      |
+| Comando               | Acción                                                     |
+| :-------------------- | :--------------------------------------------------------- |
+| `npm install`         | Instala dependencias                                       |
+| `npm run dev`         | Servidor local en `localhost:4321`                         |
+| `npm run build`       | Genera el sitio en `./dist/`                               |
+| `npm run preview`     | Sirve `./dist/` localmente                                 |
+| `npm run screenshots` | Captura los sitios de clientes en `public/images/clients/` |
 
 ## Estilos (Tailwind v4)
 
@@ -80,19 +80,19 @@ Sitio en producción: <https://pryw00.dev>
 Campos útiles en el frontmatter:
 
 ```yaml
-featured: 1         # destacado en el inicio, en esa posición (1, 2, 3…)
+featured: 1 # destacado en el inicio, en esa posición (1, 2, 3…)
 liveUrl: "https://…" # proyecto en línea: botón "Ver sitio en vivo" (hero + ficha)
-links:               # enlaces extra con su propio nombre
+links: # enlaces extra con su propio nombre
   - label: "Demo"
     url: "https://…"
   - label: "Google Play"
     url: "https://…"
-status: "archived"   # ya no está en línea; se muestra como histórico
-images:              # proyectos: galería (mosaico + visor)
+status: "archived" # ya no está en línea; se muestra como histórico
+images: # proyectos: galería (mosaico + visor)
   - "/images/projects/shields/01.jpg"
   - src: "/images/projects/shields/02.jpg"
-    caption: "Pantalla de incidente"   # pie de foto opcional
-gallery:             # clientes archivados: fotos extra que se ven junto a la captura
+    caption: "Pantalla de incidente" # pie de foto opcional
+gallery: # clientes archivados: fotos extra que se ven junto a la captura
   - "/images/clients/niels-olsen/01.jpg"
 ```
 
@@ -117,12 +117,12 @@ El `Dockerfile` compila el sitio con Node 22 y lo sirve con nginx (`nginx.conf`)
 
 ## Estado
 
-Activo — en producción en <https://pryw00.dev> y en actualización continua.
+Activo — en producción en <https://pryw.dev> y en actualización continua.
 
 ## Repositorio
 
-<https://github.com/Pryw00/pryw-portfolio>
+<https://github.com/prywdev/pryw-portfolio>
 
 ## Autor
 
-Wilson Yépez (PRYW)
+Wilson Yépez (@PrywDev)

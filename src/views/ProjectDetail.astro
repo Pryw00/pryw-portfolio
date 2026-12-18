@@ -1,11 +1,11 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import ProjectArt from '../components/ProjectArt.astro';
-import { render } from 'astro:content';
-import type { getProjects } from '../data/work';
-import { getLangFromUrl, useTranslations, path, projectPath } from '../i18n/ui';
-import { toGallery, lightboxData } from '../data/gallery';
-import { abs, breadcrumbs, pageNode, PERSON_ID } from '../data/schema';
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ProjectArt from "../components/ProjectArt.astro";
+import { render } from "astro:content";
+import type { getProjects } from "../data/work";
+import { getLangFromUrl, useTranslations, path, projectPath } from "../i18n/ui";
+import { toGallery, lightboxData } from "../data/gallery";
+import { abs, breadcrumbs, pageNode, PERSON_ID } from "../data/schema";
 
 type Project = Awaited<ReturnType<typeof getProjects>>[number];
 
@@ -18,11 +18,26 @@ const { project, next } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const { Content } = await render(project);
-const { title, description, role, images, liveUrl, links, credit, color, art, year, kind, stack, status, archiveUrl } = project.data;
-const archived = status === 'archived';
+const {
+  title,
+  description,
+  role,
+  images,
+  liveUrl,
+  links,
+  credit,
+  color,
+  art,
+  year,
+  kind,
+  stack,
+  status,
+  archiveUrl,
+} = project.data;
+const archived = status === "archived";
 // Archived projects keep their extra links (demo, video…) but not the live-site one
 const visitUrl = archived ? undefined : liveUrl;
-const external = { target: '_blank', rel: 'noopener noreferrer' };
+const external = { target: "_blank", rel: "noopener noreferrer" };
 
 const gallery = toGallery(images, title);
 const galleryData = lightboxData(gallery);
@@ -33,51 +48,71 @@ const big = gallery.length > 2;
 const holesSm = (gallery.length + (big ? 1 : 0)) % 2;
 const holesLg = (3 - ((gallery.length + (big ? 3 : 0)) % 3)) % 3;
 const shotClass = (i: number) => {
-  if (i === 0 && big) return 'sm:col-span-2 lg:row-span-2';
-  if (i !== gallery.length - 1) return '';
+  if (i === 0 && big) return "sm:col-span-2 lg:row-span-2";
+  if (i !== gallery.length - 1) return "";
   return [
-    holesSm ? 'sm:col-span-2' : '',
-    holesLg === 2 ? 'lg:col-span-3' : holesLg === 1 ? 'lg:col-span-2' : holesSm ? 'lg:col-span-1' : '',
-  ].join(' ');
+    holesSm ? "sm:col-span-2" : "",
+    holesLg === 2
+      ? "lg:col-span-3"
+      : holesLg === 1
+        ? "lg:col-span-2"
+        : holesSm
+          ? "lg:col-span-1"
+          : "",
+  ].join(" ");
 };
 
 const facts = [
-  { label: t('project.type'), value: t(`kind.${kind}`) },
-  { label: t('project.year'), value: year },
-  { label: t('project.role'), value: role },
+  { label: t("project.type"), value: t(`kind.${kind}`) },
+  { label: t("project.year"), value: year },
+  { label: t("project.role"), value: role },
 ];
 
 // Short description for <meta> (≤160 chars, cut at a word); the page shows the full text
 const metaDescription =
-  description.length <= 160 ? description : description.slice(0, 157).replace(/\s+\S*$/, '').replace(/[,;:.]$/, '') + '…';
-const pageTitle = `${title} — Wilson Yépez @Pryw00`;
+  description.length <= 160
+    ? description
+    : description
+        .slice(0, 157)
+        .replace(/\s+\S*$/, "")
+        .replace(/[,;:.]$/, "") + "…";
+const pageTitle = `${title} — Wilson Yépez @prywdev`;
 const url = abs(projectPath(project.slug, lang));
-const workType = kind === 'web' ? 'WebSite' : kind === 'game' ? 'VideoGame' : 'SoftwareApplication';
+const workType =
+  kind === "web"
+    ? "WebSite"
+    : kind === "game"
+      ? "VideoGame"
+      : "SoftwareApplication";
 const schema = [
-  pageNode('WebPage', lang, url, pageTitle, metaDescription, {
-    mainEntity: { '@id': `${url}#work` },
+  pageNode("WebPage", lang, url, pageTitle, metaDescription, {
+    mainEntity: { "@id": `${url}#work` },
   }),
   {
-    '@type': workType,
-    '@id': `${url}#work`,
+    "@type": workType,
+    "@id": `${url}#work`,
     name: title,
     description,
-    inLanguage: lang === 'en' ? 'en-US' : 'es-EC',
+    inLanguage: lang === "en" ? "en-US" : "es-EC",
     dateCreated: year,
-    creator: { '@id': PERSON_ID },
-    author: { '@id': PERSON_ID },
-    keywords: stack.join(', '),
-    ...(kind !== 'web' && { applicationCategory: kind === 'game' ? 'GameApplication' : 'MobileApplication' }),
+    creator: { "@id": PERSON_ID },
+    author: { "@id": PERSON_ID },
+    keywords: stack.join(", "),
+    ...(kind !== "web" && {
+      applicationCategory:
+        kind === "game" ? "GameApplication" : "MobileApplication",
+    }),
     ...(visitUrl && { url: visitUrl, sameAs: visitUrl }),
     ...(archived && archiveUrl && { archivedAt: archiveUrl }),
     ...(gallery.length > 0 && { image: gallery.map((g) => abs(g.src)) }),
   },
   breadcrumbs(lang, [
-    [t('work.title'), path('projects', lang)],
+    [t("work.title"), path("projects", lang)],
     [title, projectPath(project.slug, lang)],
   ]),
 ];
 ---
+
 <BaseLayout
   title={pageTitle}
   description={metaDescription}
@@ -85,30 +120,62 @@ const schema = [
   ogType="article"
   schema={schema}
 >
-  <section class="art-host relative isolate flex min-h-[88svh] overflow-hidden text-ink" data-color={color} data-hero aria-labelledby="project-title">
-    <div class="absolute inset-0 -z-2 bg-c" transition:name={`project-${project.slug}`}></div>
-    <div class="absolute top-[12%] -right-[8%] -z-1 aspect-square w-[min(80vw,720px)] opacity-90" data-parallax="0.3">
+  <section
+    class="art-host relative isolate flex min-h-[88svh] overflow-hidden text-ink"
+    data-color={color}
+    data-hero
+    aria-labelledby="project-title"
+  >
+    <div
+      class="absolute inset-0 -z-2 bg-c"
+      transition:name={`project-${project.slug}`}
+    ></div>
+    <div
+      class="absolute top-[12%] -right-[8%] -z-1 aspect-square w-[min(80vw,720px)] opacity-90"
+      data-parallax="0.3"
+    >
       <ProjectArt art={art} seed={project.slug} />
     </div>
 
     <div class="wrap flex flex-col justify-between gap-(--space-lg) pt-[calc(var(--header-h)+var(--space-sm))] pb-(--space-lg)">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <a href={path('projects', lang)} class="mono inline-flex min-h-11 items-center rounded-full border border-current px-4 opacity-85 transition-opacity duration-180 ease-out hover:opacity-100">
-          {t('project.back')}
+        <a
+          href={path("projects", lang)}
+          class="mono inline-flex min-h-11 items-center rounded-full border border-current px-4 opacity-85 transition-opacity duration-180 ease-out hover:opacity-100"
+        >
+          {t("project.back")}
         </a>
         {visitUrl && (
-          <a href={visitUrl} {...external} class="mono inline-flex min-h-11 items-center gap-2 rounded-full bg-bg px-5 text-fg transition-colors duration-180 ease-out hover:bg-fg hover:text-bg" data-magnetic>
-            <span class="size-2 animate-pulse-dot rounded-full bg-block-lime" aria-hidden="true"></span>
-            {t('project.live')}
+          <a
+            href={visitUrl}
+            {...external}
+            class="mono inline-flex min-h-11 items-center gap-2 rounded-full bg-bg px-5 text-fg transition-colors duration-180 ease-out hover:bg-fg hover:text-bg"
+            data-magnetic
+          >
+            <span
+              class="size-2 animate-pulse-dot rounded-full bg-block-lime"
+              aria-hidden="true"
+            ></span>
+            {t("project.live")}
           </a>
         )}
       </div>
       <div>
         <p class="mono mb-(--space-sm)">
           {t(`kind.${kind}`)} · {year}
-          {archived && <span class="ml-3 inline-block bg-bg px-[0.6rem] py-[0.2rem] text-fg">{t('status.archived')}</span>}
+          {archived && (
+            <span class="ml-3 inline-block bg-bg px-[0.6rem] py-[0.2rem] text-fg">
+              {t("status.archived")}
+            </span>
+          )}
         </p>
-        <h1 id="project-title" class="max-w-[12ch] font-art text-(length:--text-hero) leading-[0.85] font-normal tracking-[-0.01em]" data-split>{title}</h1>
+        <h1
+          id="project-title"
+          class="max-w-[12ch] font-art text-(length:--text-hero) leading-[0.85] font-normal tracking-[-0.01em]"
+          data-split
+        >
+          {title}
+        </h1>
       </div>
     </div>
   </section>
@@ -124,63 +191,93 @@ const schema = [
         ))}
         {stack.length > 0 && (
           <div class="reveal grid grid-cols-[7rem_1fr] gap-4 border-t border-line py-4">
-            <dt class="mono pt-[0.2em] text-soft">{t('project.stack')}</dt>
+            <dt class="mono pt-[0.2em] text-soft">{t("project.stack")}</dt>
             <dd>
               <ul class="flex flex-wrap gap-[0.35rem]" role="list">
-                {stack.map((s) => <li class="mono rounded-full border border-line px-[0.6rem] py-[0.3rem]">{s}</li>)}
+                {stack.map((s) => (
+                  <li class="mono rounded-full border border-line px-[0.6rem] py-[0.3rem]">
+                    {s}
+                  </li>
+                ))}
               </ul>
             </dd>
           </div>
         )}
       </dl>
       {archived && (
-        <p class="reveal mt-(--space-md) font-mono text-(length:--text-mono) leading-[1.6] tracking-[0.04em] text-soft">{t('status.note')}</p>
+        <p class="reveal mt-(--space-md) font-mono text-(length:--text-mono) leading-[1.6] tracking-[0.04em] text-soft">
+          {t("status.note")}
+        </p>
       )}
       {archived && archiveUrl && (
-        <a href={archiveUrl} class="btn reveal mt-(--space-md)" target="_blank" rel="noopener noreferrer" data-magnetic>
-          {t('status.wayback')}
+        <a
+          href={archiveUrl}
+          class="btn reveal mt-(--space-md)"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-magnetic
+        >
+          {t("status.wayback")}
         </a>
       )}
       {(visitUrl || links.length > 0) && (
         <div class="reveal mt-(--space-md) flex flex-wrap gap-2">
           {visitUrl && (
-            <a href={visitUrl} {...external} class="btn btn-solid" data-magnetic>{t('project.live')}</a>
+            <a
+              href={visitUrl}
+              {...external}
+              class="btn btn-solid"
+              data-magnetic
+            >
+              {t("project.live")}
+            </a>
           )}
           {links.map((l) => (
-            <a href={l.url} {...external} class="btn" data-magnetic>{l.label} ↗</a>
+            <a href={l.url} {...external} class="btn" data-magnetic>
+              {l.label} ↗
+            </a>
           ))}
         </div>
       )}
     </aside>
 
     <div>
-      <p class="reveal mb-(--space-lg) font-display text-[clamp(1.4rem,2.6vw,2.2rem)] leading-[1.15] font-medium tracking-[-0.02em]">{description}</p>
+      <p class="reveal mb-(--space-lg) font-display text-[clamp(1.4rem,2.6vw,2.2rem)] leading-[1.15] font-medium tracking-[-0.02em]">
+        {description}
+      </p>
 
       <div class="prose-dark reveal">
         <Content />
       </div>
 
-      <p class="mt-(--space-lg) font-mono text-(length:--text-mono) tracking-[0.04em] text-soft">{credit}</p>
+      <p class="mt-(--space-lg) font-mono text-(length:--text-mono) tracking-[0.04em] text-soft">
+        {credit}
+      </p>
     </div>
   </article>
 
   {gallery.length > 0 && (
     <section class="wrap pb-(--space-xl)" aria-labelledby="gallery-heading">
-      <h2 id="gallery-heading" class="eyebrow mb-(--space-md)">{t('project.gallery')} · {gallery.length}</h2>
-      <ul class="grid grid-flow-row-dense grid-cols-1 gap-(--tile-gap) sm:grid-cols-2 lg:auto-rows-[clamp(160px,16vw,300px)] lg:grid-cols-3" role="list">
+      <h2 id="gallery-heading" class="eyebrow mb-(--space-md)">
+        {t("project.gallery")} · {gallery.length}
+      </h2>
+      <ul
+        class="grid grid-flow-row-dense grid-cols-1 gap-(--tile-gap) sm:grid-cols-2 lg:auto-rows-[clamp(160px,16vw,300px)] lg:grid-cols-3"
+        role="list"
+      >
         {gallery.map((img, i) => (
-          <li class:list={['reveal', shotClass(i)]}>
+          <li class:list={["reveal", shotClass(i)]}>
             <button
               type="button"
               class="group/shot relative block aspect-4/3 size-full overflow-hidden bg-surface lg:aspect-auto"
               data-lightbox={galleryData}
               data-lightbox-index={i}
-              data-cursor={t('cursor.gallery')}
-              aria-label={`${t('project.gallery')} ${i + 1} / ${gallery.length}${img.caption && img.caption !== title ? ` — ${img.caption}` : ''}`}
+              data-cursor={t("cursor.gallery")}
+              aria-label={`${t("project.gallery")} ${i + 1} / ${gallery.length}${img.caption && img.caption !== title ? ` — ${img.caption}` : ""}`}
             >
               <img
                 src={img.src}
-                alt={img.caption ?? ''}
+                alt={img.caption ?? ""}
                 loading="lazy"
                 decoding="async"
                 class="size-full object-cover [transition:scale_0.9s_var(--ease-out)] group-hover/shot:scale-105"
@@ -197,14 +294,20 @@ const schema = [
     </section>
   )}
 
-  <a href={projectPath(next.slug, lang)} class="art-host group/next relative isolate block overflow-hidden bg-c text-ink" data-color={next.data.color} data-cursor={t('cursor.next')}>
+  <a
+    href={projectPath(next.slug, lang)}
+    class="art-host group/next relative isolate block overflow-hidden bg-c text-ink"
+    data-color={next.data.color}
+    data-cursor={t("cursor.next")}
+  >
     <div class="absolute top-1/2 right-0 -z-1 aspect-square w-[min(60vw,420px)] translate-x-[20%] -translate-y-1/2 opacity-50 [transition:opacity_0.6s,rotate_0.9s_var(--ease-out),scale_0.9s_var(--ease-out)] group-hover/next:scale-108 group-hover/next:-rotate-6 group-hover/next:opacity-90">
       <ProjectArt art={next.data.art} seed={next.slug} />
     </div>
     <div class="wrap flex flex-col gap-(--space-sm) py-(--space-xl)">
-      <span class="mono">{t('project.next')}</span>
-      <span class="font-art text-(length:--text-giant) leading-[0.85] font-normal tracking-[-0.01em] [transition:translate_0.8s_var(--ease-out)] group-hover/next:translate-x-[0.08em]">{next.data.title.split(/\s+—\s+/)[0]}</span>
+      <span class="mono">{t("project.next")}</span>
+      <span class="font-art text-(length:--text-giant) leading-[0.85] font-normal tracking-[-0.01em] [transition:translate_0.8s_var(--ease-out)] group-hover/next:translate-x-[0.08em]">
+        {next.data.title.split(/\s+—\s+/)[0]}
+      </span>
     </div>
   </a>
 </BaseLayout>
-

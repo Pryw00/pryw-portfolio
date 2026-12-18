@@ -1,4 +1,4 @@
-# pryw.dev — portfolio of Wilson Yépez (@Pryw00)
+# pryw.dev — portfolio of Wilson Yépez (@prywdev)
 # Search engines and AI assistants are welcome to crawl and cite this site.
 
 User-agent: *

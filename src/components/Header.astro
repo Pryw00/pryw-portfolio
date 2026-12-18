@@ -1,50 +1,71 @@
 ---
-import { getLangFromUrl, useTranslations, path, alternatePath, type Lang } from '../i18n/ui';
-import { contact } from '../data/contact';
+import {
+  getLangFromUrl,
+  useTranslations,
+  path,
+  alternatePath,
+  type Lang,
+} from "../i18n/ui";
+import { contact } from "../data/contact";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
-const other: Lang = lang === 'es' ? 'en' : 'es';
+const other: Lang = lang === "es" ? "en" : "es";
 const altHref = alternatePath(Astro.url, other);
 
 const navLinks = [
-  { href: path('home', lang), label: t('nav.home') },
-  { href: path('projects', lang), label: t('nav.projects') },
-  { href: path('clients', lang), label: t('nav.clients') },
-  { href: path('about', lang), label: t('nav.about') },
+  { href: path("home", lang), label: t("nav.home") },
+  { href: path("projects", lang), label: t("nav.projects") },
+  { href: path("clients", lang), label: t("nav.clients") },
+  { href: path("about", lang), label: t("nav.about") },
 ];
 
-const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
-const home = path('home', lang);
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+const home = path("home", lang);
 const isActive = (href: string) =>
   href === home ? currentPath === home : currentPath.startsWith(href);
 ---
+
 <!-- State classes (.is-open / .is-scrolled / .is-hidden) are toggled by the script below -->
-<header
-  class="site-header group/header fixed inset-x-0 top-0 z-800 [transition:translate_0.5s_var(--ease-out),background_0.3s] [&.is-hidden]:-translate-y-full [&.is-scrolled:not(.is-open)]:bg-[rgba(11,11,12,0.72)] [&.is-scrolled:not(.is-open)]:backdrop-blur-[14px] [&:not(.is-scrolled):not(.is-open)]:mix-blend-difference"
->
+<header class="site-header group/header fixed inset-x-0 top-0 z-800 [transition:translate_0.5s_var(--ease-out),background_0.3s] [&.is-hidden]:-translate-y-full [&.is-scrolled:not(.is-open)]:bg-[rgba(11,11,12,0.72)] [&.is-scrolled:not(.is-open)]:backdrop-blur-[14px] [&:not(.is-scrolled):not(.is-open)]:mix-blend-difference">
   <div class="relative z-2 mx-auto flex h-(--header-h) max-w-[1600px] items-center justify-between gap-(--space-sm) px-(--gutter)">
-    <a href={home} class="brand flex min-h-11 items-center gap-[0.6rem] group-[.is-open]/header:text-bg" aria-label={`PRYW — ${t('nav.home')}`}>
+    <a
+      href={home}
+      class="brand flex min-h-11 items-center gap-[0.6rem] group-[.is-open]/header:text-bg"
+      aria-label={`PRYW — ${t("nav.home")}`}
+    >
       <span class="font-art text-2xl leading-none">PRYW</span>
-      <span class="mono text-soft group-[.is-open]/header:text-bg/60">@Pryw00</span>
+      <span class="mono text-soft group-[.is-open]/header:text-bg/60">
+        @prywdev
+      </span>
     </a>
 
-    <div class="mono hidden items-center gap-[0.6rem] text-soft md:flex" aria-hidden="true">
+    <div
+      class="mono hidden items-center gap-[0.6rem] text-soft md:flex"
+      aria-hidden="true"
+    >
       <span class="size-2 animate-pulse-dot rounded-full bg-block-lime"></span>
-      <span>{t('header.status')} <time class="js-clock">--:--</time></span>
+      <span>
+        {t("header.status")} <time class="js-clock">--:--</time>
+      </span>
     </div>
 
     <div class="flex items-center gap-(--space-sm)">
-      <nav class="nav-desktop hidden gap-(--space-md) lg:flex" aria-label={t('nav.main')}>
+      <nav
+        class="nav-desktop hidden gap-(--space-md) lg:flex"
+        aria-label={t("nav.main")}
+      >
         {navLinks.map(({ href, label }) => (
           <a
             href={href}
             class:list={[
-              'relative py-3 font-mono text-mono tracking-[0.08em] uppercase transition-colors duration-180 ease-out hover:text-fg',
-              'after:absolute after:inset-x-0 after:bottom-[0.45rem] after:h-px after:bg-current after:[transition:scale_450ms_var(--ease-out)] hover:after:origin-left hover:after:scale-x-100',
-              isActive(href) ? 'text-fg after:origin-left after:scale-x-100' : 'text-soft after:origin-right after:scale-x-0',
+              "relative py-3 font-mono text-mono tracking-[0.08em] uppercase transition-colors duration-180 ease-out hover:text-fg",
+              "after:absolute after:inset-x-0 after:bottom-[0.45rem] after:h-px after:bg-current after:[transition:scale_450ms_var(--ease-out)] hover:after:origin-left hover:after:scale-x-100",
+              isActive(href)
+                ? "text-fg after:origin-left after:scale-x-100"
+                : "text-soft after:origin-right after:scale-x-0",
             ]}
-            aria-current={isActive(href) ? 'page' : undefined}
+            aria-current={isActive(href) ? "page" : undefined}
           >
             {label}
           </a>
@@ -56,11 +77,27 @@ const isActive = (href: string) =>
         class="lang-switch group/lang mono inline-flex min-h-11 items-center gap-[0.3rem] px-1 text-soft group-[.is-open]/header:text-bg/60"
         hreflang={other}
         lang={other}
-        aria-label={t('header.lang')}
+        aria-label={t("header.lang")}
       >
-        <span class:list={[lang === 'es' ? 'text-fg group-[.is-open]/header:text-bg' : 'group-hover/lang:text-accent']}>ES</span>
+        <span
+          class:list={[
+            lang === "es"
+              ? "text-fg group-[.is-open]/header:text-bg"
+              : "group-hover/lang:text-accent",
+          ]}
+        >
+          ES
+        </span>
         <span>/</span>
-        <span class:list={[lang === 'en' ? 'text-fg group-[.is-open]/header:text-bg' : 'group-hover/lang:text-accent']}>EN</span>
+        <span
+          class:list={[
+            lang === "en"
+              ? "text-fg group-[.is-open]/header:text-bg"
+              : "group-hover/lang:text-accent",
+          ]}
+        >
+          EN
+        </span>
       </a>
 
       <button
@@ -68,8 +105,10 @@ const isActive = (href: string) =>
         aria-expanded="false"
         aria-controls="menu-overlay"
       >
-        <span class="group-[.is-open]/header:hidden">{t('header.menu')}</span>
-        <span class="hidden group-[.is-open]/header:inline">{t('header.close')}</span>
+        <span class="group-[.is-open]/header:hidden">{t("header.menu")}</span>
+        <span class="hidden group-[.is-open]/header:inline">
+          {t("header.close")}
+        </span>
       </button>
     </div>
   </div>
@@ -79,16 +118,25 @@ const isActive = (href: string) =>
     class="menu-overlay fixed inset-0 z-1 flex flex-col justify-between bg-block-lime px-(--gutter) pt-[calc(var(--header-h)+var(--space-md))] pb-(--space-md) text-bg lg:hidden!"
     hidden
   >
-    <nav aria-label={t('nav.mobile')}>
+    <nav aria-label={t("nav.mobile")}>
       <ul class="flex flex-col gap-1" role="list">
         {navLinks.map(({ href, label }, i) => (
           <li>
-            <a href={href} class="menu-link flex items-start gap-3 overflow-hidden" aria-current={isActive(href) ? 'page' : undefined}>
-              <span class="menu-index mono inline-block pt-[0.8em] opacity-60">0{i + 1}</span>
+            <a
+              href={href}
+              class="menu-link flex items-start gap-3 overflow-hidden"
+              aria-current={isActive(href) ? "page" : undefined}
+            >
+              <span class="menu-index mono inline-block pt-[0.8em] opacity-60">
+                0{i + 1}
+              </span>
               <span
                 class:list={[
-                  'menu-label inline-block font-art text-[clamp(3rem,15vw,6rem)] leading-[0.95]',
-                  { 'underline underline-offset-[0.08em] [text-decoration-thickness:0.06em]': isActive(href) },
+                  "menu-label inline-block font-art text-[clamp(3rem,15vw,6rem)] leading-[0.95]",
+                  {
+                    "underline underline-offset-[0.08em] [text-decoration-thickness:0.06em]":
+                      isActive(href),
+                  },
                 ]}
               >
                 {label}
@@ -99,78 +147,134 @@ const isActive = (href: string) =>
       </ul>
     </nav>
     <div class="mono flex flex-wrap gap-x-(--space-md) gap-y-(--space-sm)">
-      <a class="inline-flex min-h-11 items-center" href="#contacto" data-contact="mail" data-v={contact.email.sealed}>{contact.email.masked}</a>
-      <a class="inline-flex min-h-11 items-center" href="https://github.com/Pryw00" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-      <a class="inline-flex min-h-11 items-center" href="https://linkedin.com/in/pryw00" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      <a
+        class="inline-flex min-h-11 items-center"
+        href="#contacto"
+        data-contact="mail"
+        data-v={contact.email.sealed}
+      >
+        {contact.email.masked}
+      </a>
+      <a
+        class="inline-flex min-h-11 items-center"
+        href="https://github.com/prywdev"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        GitHub ↗
+      </a>
+      <a
+        class="inline-flex min-h-11 items-center"
+        href="https://linkedin.com/in/prywdev"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        LinkedIn ↗
+      </a>
     </div>
   </div>
 </header>
 
 <script>
-  import { gsap } from 'gsap';
-  import { setScrollLocked } from '../scripts/motion';
+  import { gsap } from "gsap";
+  import { setScrollLocked } from "../scripts/motion";
 
   let clockTimer: number | undefined;
 
   function initHeader() {
     // Live clock in Ecuador time
-    const clock = document.querySelector<HTMLTimeElement>('.js-clock');
-    const fmt = new Intl.DateTimeFormat('es-EC', {
-      hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'America/Guayaquil',
+    const clock = document.querySelector<HTMLTimeElement>(".js-clock");
+    const fmt = new Intl.DateTimeFormat("es-EC", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+      timeZone: "America/Guayaquil",
     });
-    const tick = () => { if (clock) clock.textContent = fmt.format(new Date()); };
+    const tick = () => {
+      if (clock) clock.textContent = fmt.format(new Date());
+    };
     tick();
     clearInterval(clockTimer);
     clockTimer = window.setInterval(tick, 15000);
 
     // Mobile menu
-    const header = document.querySelector<HTMLElement>('.site-header');
-    const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
-    const overlay = document.getElementById('menu-overlay');
+    const header = document.querySelector<HTMLElement>(".site-header");
+    const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
+    const overlay = document.getElementById("menu-overlay");
     if (!header || !toggle || !overlay) return;
 
     const setOpen = (open: boolean) => {
-      toggle.setAttribute('aria-expanded', String(open));
-      header.classList.toggle('is-open', open);
+      toggle.setAttribute("aria-expanded", String(open));
+      header.classList.toggle("is-open", open);
       setScrollLocked(open);
       if (open) {
         overlay.hidden = false;
-        gsap.fromTo(overlay, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 0.7, ease: 'expo.inOut' });
-        gsap.fromTo(overlay.querySelectorAll('.menu-label, .menu-index'),
-          { yPercent: 120 }, { yPercent: 0, duration: 0.9, ease: 'expo.out', stagger: 0.05, delay: 0.25 });
+        gsap.fromTo(
+          overlay,
+          { clipPath: "inset(0 0 100% 0)" },
+          { clipPath: "inset(0 0 0% 0)", duration: 0.7, ease: "expo.inOut" },
+        );
+        gsap.fromTo(
+          overlay.querySelectorAll(".menu-label, .menu-index"),
+          { yPercent: 120 },
+          {
+            yPercent: 0,
+            duration: 0.9,
+            ease: "expo.out",
+            stagger: 0.05,
+            delay: 0.25,
+          },
+        );
       } else {
         gsap.to(overlay, {
-          clipPath: 'inset(0 0 100% 0)', duration: 0.5, ease: 'expo.inOut',
-          onComplete: () => { overlay.hidden = true; },
+          clipPath: "inset(0 0 100% 0)",
+          duration: 0.5,
+          ease: "expo.inOut",
+          onComplete: () => {
+            overlay.hidden = true;
+          },
         });
       }
     };
 
-    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
-    overlay.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+    toggle.addEventListener("click", () =>
+      setOpen(toggle.getAttribute("aria-expanded") !== "true"),
+    );
+    overlay
+      .querySelectorAll("a")
+      .forEach((a) => a.addEventListener("click", () => setOpen(false)));
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { setOpen(false); toggle.focus(); }
+      if (
+        e.key === "Escape" &&
+        toggle.getAttribute("aria-expanded") === "true"
+      ) {
+        setOpen(false);
+        toggle.focus();
+      }
     };
-    document.addEventListener('keydown', onKey);
+    document.addEventListener("keydown", onKey);
 
     // Hide on scroll down, show on scroll up
     let lastY = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;
-      if (!header.classList.contains('is-open')) {
-        header.classList.toggle('is-hidden', y > lastY && y > 200);
-        header.classList.toggle('is-scrolled', y > 40);
+      if (!header.classList.contains("is-open")) {
+        header.classList.toggle("is-hidden", y > lastY && y > 200);
+        header.classList.toggle("is-scrolled", y > 40);
       }
       lastY = y;
     };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    document.addEventListener('astro:before-swap', () => {
-      window.removeEventListener('scroll', onScroll);
-      document.removeEventListener('keydown', onKey);
-      setScrollLocked(false);
-    }, { once: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener(
+      "astro:before-swap",
+      () => {
+        window.removeEventListener("scroll", onScroll);
+        document.removeEventListener("keydown", onKey);
+        setScrollLocked(false);
+      },
+      { once: true },
+    );
   }
 
-  document.addEventListener('astro:page-load', initHeader);
+  document.addEventListener("astro:page-load", initHeader);
 </script>
-

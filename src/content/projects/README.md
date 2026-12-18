@@ -51,9 +51,8 @@ status: "archived"
 archiveUrl: "https://web.archive.org/web/2024/https://…"
 
 # ── Otros ────────────────────────────────────────────────────
-credit: "Diseño y desarrollo web por Wilson Yépez / @Pryw00"
+credit: "Diseño y desarrollo web por Wilson Yépez / @prywdev"
 ---
-
 Texto largo del proyecto (Markdown). Puedes usar **negritas**, listas,
 enlaces y subtítulos con `## Título`.
 ```
@@ -64,49 +63,49 @@ enlaces y subtítulos con `## Título`.
 
 ### Obligatorios
 
-| Campo | Tipo | Qué hace |
-| :-- | :-- | :-- |
-| `title` | texto | Título. Si lleva ` — ` (raya con espacios), la parte izquierda sale grande en el mosaico y la derecha como subtítulo pequeño: `"Dashboard — Asamblea Nacional"`. |
-| `description` | texto | Entradilla de la página del proyecto y descripción para buscadores y redes sociales. |
-| `role` | texto | Tu rol. Sale en la ficha lateral y al pasar el mouse por la tarjeta del mosaico. |
-| `order` | número | Orden en la página Proyectos (1 primero). Define también cuál es el "Siguiente proyecto". |
-| `year` | texto | Año que se muestra, entre comillas: `"2024"` o `"2023–2024"`. |
-| `kind` | `web` · `game` · `app` | Tipo de proyecto. Alimenta los filtros de la página Proyectos y se traduce solo ("Videojuego" / "Game"). |
+| Campo         | Tipo                   | Qué hace                                                                                                                                                       |
+| :------------ | :--------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `title`       | texto                  | Título. Si lleva `—` (raya con espacios), la parte izquierda sale grande en el mosaico y la derecha como subtítulo pequeño: `"Dashboard — Asamblea Nacional"`. |
+| `description` | texto                  | Entradilla de la página del proyecto y descripción para buscadores y redes sociales.                                                                           |
+| `role`        | texto                  | Tu rol. Sale en la ficha lateral y al pasar el mouse por la tarjeta del mosaico.                                                                               |
+| `order`       | número                 | Orden en la página Proyectos (1 primero). Define también cuál es el "Siguiente proyecto".                                                                      |
+| `year`        | texto                  | Año que se muestra, entre comillas: `"2024"` o `"2023–2024"`.                                                                                                  |
+| `kind`        | `web` · `game` · `app` | Tipo de proyecto. Alimenta los filtros de la página Proyectos y se traduce solo ("Videojuego" / "Game").                                                       |
 
 ### Aspecto
 
-| Campo | Valores | Por defecto | Qué hace |
-| :-- | :-- | :-- | :-- |
-| `color` | `orange` `lime` `blue` `yellow` `pink` `purple` `cyan` `red` `cream` | `purple` | Color del bloque en el mosaico y del hero del proyecto. |
-| `art` | nombre o logo propio | `dots` | Ilustración animada del bloque (mosaico, portada y "Siguiente proyecto"). Ver **[Arte del bloque](#arte-del-bloque)**. |
-| `size` | `sm` `tall` `wide` | `sm` | Tamaño en el mosaico (escritorio): `sm` = 1 celda, `tall` = doble de alto, `wide` = doble de ancho. En móvil todos ocupan el ancho completo. |
-| `stack` | lista de textos | `[]` | Tecnologías. Salen como etiquetas en la ficha: `[Unity 3D, C#, SQL]`. |
+| Campo   | Valores                                                              | Por defecto | Qué hace                                                                                                                                     |
+| :------ | :------------------------------------------------------------------- | :---------- | :------------------------------------------------------------------------------------------------------------------------------------------- |
+| `color` | `orange` `lime` `blue` `yellow` `pink` `purple` `cyan` `red` `cream` | `purple`    | Color del bloque en el mosaico y del hero del proyecto.                                                                                      |
+| `art`   | nombre o logo propio                                                 | `dots`      | Ilustración animada del bloque (mosaico, portada y "Siguiente proyecto"). Ver **[Arte del bloque](#arte-del-bloque)**.                       |
+| `size`  | `sm` `tall` `wide`                                                   | `sm`        | Tamaño en el mosaico (escritorio): `sm` = 1 celda, `tall` = doble de alto, `wide` = doble de ancho. En móvil todos ocupan el ancho completo. |
+| `stack` | lista de textos                                                      | `[]`        | Tecnologías. Salen como etiquetas en la ficha: `[Unity 3D, C#, SQL]`.                                                                        |
 
 Colores de referencia:
 
-| `orange` | `lime` | `blue` | `yellow` | `pink` | `purple` | `cyan` | `red` | `cream` |
-| :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
-| #FF4D00 | #1FE25C | #1F4BFF | #FFD400 | #FF5FA2 | #7C5CFC | #4FD8E0 | #F2261D | #F4EBDD |
+| `orange` | `lime`  | `blue`  | `yellow` | `pink`  | `purple` | `cyan`  | `red`   | `cream` |
+| :------- | :------ | :------ | :------- | :------ | :------- | :------ | :------ | :------ |
+| #FF4D00  | #1FE25C | #1F4BFF | #FFD400  | #FF5FA2 | #7C5CFC  | #4FD8E0 | #F2261D | #F4EBDD |
 
 ### Enlaces
 
-| Campo | Tipo | Qué hace |
-| :-- | :-- | :-- |
-| `liveUrl` | URL | Enlace principal. Muestra **"Ver sitio en vivo ↗"** arriba en el hero (con punto verde) y en la ficha lateral. Déjalo vacío (`""`) o quítalo si no hay. |
-| `links` | lista de `{ label, url }` | Botones extra con tu propio texto (demo, video, tienda, repositorio…). Salen en la ficha, junto al principal. |
+| Campo     | Tipo                      | Qué hace                                                                                                                                                |
+| :-------- | :------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `liveUrl` | URL                       | Enlace principal. Muestra **"Ver sitio en vivo ↗"** arriba en el hero (con punto verde) y en la ficha lateral. Déjalo vacío (`""`) o quítalo si no hay. |
+| `links`   | lista de `{ label, url }` | Botones extra con tu propio texto (demo, video, tienda, repositorio…). Salen en la ficha, junto al principal.                                           |
 
 ### Galería
 
-| Campo | Tipo | Qué hace |
-| :-- | :-- | :-- |
+| Campo    | Tipo  | Qué hace                                                                                                                           |
+| :------- | :---- | :--------------------------------------------------------------------------------------------------------------------------------- |
 | `images` | lista | Galería de fotos. Mosaico a todo el ancho bajo el texto; al hacer clic se abre el visor (flechas, teclado ← →, deslizar en móvil). |
 
 Cada foto puede ser:
 
 ```yaml
 images:
-  - "/images/projects/shields/01.jpg"          # solo la ruta
-  - src: "/images/projects/shields/02.jpg"     # ruta + pie de foto
+  - "/images/projects/shields/01.jpg" # solo la ruta
+  - src: "/images/projects/shields/02.jpg" # ruta + pie de foto
     caption: "Pantalla de incidente"
 ```
 
@@ -116,17 +115,17 @@ images:
 
 ### Estado e inicio
 
-| Campo | Valores | Por defecto | Qué hace |
-| :-- | :-- | :-- | :-- |
-| `featured` | 1, 2, 3… | — | Destacado en el **inicio**, en esa posición. Si ningún proyecto lo tiene, el inicio muestra todos. |
-| `status` | `live` · `archived` | `live` | `archived` = ya no está en línea. Etiqueta "Histórico · fuera de línea", bloque desaturado y filtro "Histórico". La página sigue abriéndose, pero sin "Ver sitio en vivo" (los `links` sí se muestran). |
-| `archiveUrl` | URL | — | Solo para archivados: botón "Ver archivo ↗" en la ficha (por ejemplo, una copia en web.archive.org). |
+| Campo        | Valores             | Por defecto | Qué hace                                                                                                                                                                                                |
+| :----------- | :------------------ | :---------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `featured`   | 1, 2, 3…            | —           | Destacado en el **inicio**, en esa posición. Si ningún proyecto lo tiene, el inicio muestra todos.                                                                                                      |
+| `status`     | `live` · `archived` | `live`      | `archived` = ya no está en línea. Etiqueta "Histórico · fuera de línea", bloque desaturado y filtro "Histórico". La página sigue abriéndose, pero sin "Ver sitio en vivo" (los `links` sí se muestran). |
+| `archiveUrl` | URL                 | —           | Solo para archivados: botón "Ver archivo ↗" en la ficha (por ejemplo, una copia en web.archive.org).                                                                                                    |
 
 ### Otros
 
-| Campo | Por defecto | Qué hace |
-| :-- | :-- | :-- |
-| `credit` | `Diseño y desarrollo web por Wilson Yépez / @Pryw00` | Línea de crédito al final del texto. Cámbiala en el archivo `en/` para inglés. |
+| Campo    | Por defecto                                        | Qué hace                                                                       |
+| :------- | :------------------------------------------------- | :----------------------------------------------------------------------------- |
+| `credit` | `Diseño y desarrollo web por Wilson Yépez / @prywdev` | Línea de crédito al final del texto. Cámbiala en el archivo `en/` para inglés. |
 
 ---
 
@@ -140,14 +139,14 @@ Todo el arte se dibuja con el **color de tinta del bloque** (negro o blanco seg�
 art: "waves"
 ```
 
-| Valor | Qué dibuja |
-| :-- | :-- |
-| `pixel` | Invasor retro con estrellas |
-| `bars` | Barras comparativas |
-| `shield` | Escudo con órbita |
-| `waves` | Ondas topográficas |
-| `dots` | Mapa de puntos con pines |
-| `pet` | Corazones y monedas pixel que suben (pensado como fondo de un logo) |
+| Valor    | Qué dibuja                                                          |
+| :------- | :------------------------------------------------------------------ |
+| `pixel`  | Invasor retro con estrellas                                         |
+| `bars`   | Barras comparativas                                                 |
+| `shield` | Escudo con órbita                                                   |
+| `waves`  | Ondas topográficas                                                  |
+| `dots`   | Mapa de puntos con pines                                            |
+| `pet`    | Corazones y monedas pixel que suben (pensado como fondo de un logo) |
 
 ### 2. Logo en pixel-art escrito como texto (`type: pixels`)
 
@@ -167,19 +166,19 @@ art:
       .#+##+#.
       ########
       .#.##.#.
-  hold: [6, 1]      # opcional: cuántos pasos dura cada cuadro (reposo largo, gesto corto)
-  fps: 3            # pasos por segundo (por defecto 4)
-  motion: float     # movimiento del logo entero
-  scale: 0.6        # ancho del logo respecto al área de arte (0.1–1)
-  backdrop: pet     # opcional: una ilustración incluida detrás, a media opacidad
+  hold: [6, 1] # opcional: cuántos pasos dura cada cuadro (reposo largo, gesto corto)
+  fps: 3 # pasos por segundo (por defecto 4)
+  motion: float # movimiento del logo entero
+  scale: 0.6 # ancho del logo respecto al área de arte (0.1–1)
+  backdrop: pet # opcional: una ilustración incluida detrás, a media opacidad
 ```
 
-| Carácter | Píxel |
-| :-- | :-- |
-| `#` | sólido (tinta) |
-| `+` | medio tono (45 %) |
-| `-` | tono claro (18 %): relleno del cuerpo, para dar volumen sin tapar el contorno |
-| `.` o espacio | vacío (se ve el color del bloque) |
+| Carácter      | Píxel                                                                         |
+| :------------ | :---------------------------------------------------------------------------- |
+| `#`           | sólido (tinta)                                                                |
+| `+`           | medio tono (45 %)                                                             |
+| `-`           | tono claro (18 %): relleno del cuerpo, para dar volumen sin tapar el contorno |
+| `.` o espacio | vacío (se ve el color del bloque)                                             |
 
 Consejos:
 
@@ -194,8 +193,8 @@ Consejos:
 ```yaml
 art:
   type: image
-  src: "/images/projects/mi-proyecto/logo.svg"   # dentro de public/
-  tint: ink          # ink = silueta en color de tinta (por defecto) · original = colores del archivo
+  src: "/images/projects/mi-proyecto/logo.svg" # dentro de public/
+  tint: ink # ink = silueta en color de tinta (por defecto) · original = colores del archivo
   motion: pulse
   scale: 0.5
   backdrop: dots
@@ -206,14 +205,14 @@ art:
 
 ### Movimientos (`motion`)
 
-| Valor | Efecto |
-| :-- | :-- |
-| `float` | Sube y baja suave (por defecto) |
-| `bob` | Rebote corto y rápido |
-| `sway` | Balanceo de lado a lado |
-| `spin` | Gira lento |
-| `pulse` | Late (crece y vuelve) |
-| `none` | Quieto (los cuadros de `pixels` se siguen animando) |
+| Valor   | Efecto                                              |
+| :------ | :-------------------------------------------------- |
+| `float` | Sube y baja suave (por defecto)                     |
+| `bob`   | Rebote corto y rápido                               |
+| `sway`  | Balanceo de lado a lado                             |
+| `spin`  | Gira lento                                          |
+| `pulse` | Late (crece y vuelve)                               |
+| `none`  | Quieto (los cuadros de `pixels` se siguen animando) |
 
 Las animaciones se pausan solas fuera de pantalla y se desactivan con "reducir movimiento" del sistema.
 
@@ -228,9 +227,9 @@ Las animaciones se pausan solas fuera de pantalla y se desactivan con "reducir m
 
 ## Qué va en cada idioma
 
-| Traducir en ambos archivos | Basta con escribirlo en uno (el otro lo hereda si lo deja vacío) | Mantener igual en ambos |
-| :-- | :-- | :-- |
-| `title`, `description`, `role`, `credit`, texto largo | `art`, `featured`, `liveUrl`, `links`, `images` | `order`, `year`, `kind`, `color`, `size`, `stack`, `status` |
+| Traducir en ambos archivos                            | Basta con escribirlo en uno (el otro lo hereda si lo deja vacío) | Mantener igual en ambos                                     |
+| :---------------------------------------------------- | :--------------------------------------------------------------- | :---------------------------------------------------------- |
+| `title`, `description`, `role`, `credit`, texto largo | `art`, `featured`, `liveUrl`, `links`, `images`                  | `order`, `year`, `kind`, `color`, `size`, `stack`, `status` |
 
 Escribe `links` o `images` en ambos archivos solo si quieres traducir sus textos (`label`, `caption`).
 

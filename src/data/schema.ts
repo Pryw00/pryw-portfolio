@@ -10,7 +10,10 @@ import { path, useTranslations, type Lang, type RouteKey } from "../i18n/ui";
 export type SchemaNode = Record<string, unknown>;
 
 // `site` in astro.config.mjs
-export const SITE_URL = (import.meta.env.SITE ?? "https://pryw.dev").replace(/\/$/, "");
+export const SITE_URL = (import.meta.env.SITE ?? "https://pryw.dev").replace(
+  /\/$/,
+  "",
+);
 /** Absolute URL; no trailing slash except on the root ("https://pryw.dev/"). */
 export const abs = (p: string) => {
   const url = new URL(p, SITE_URL);
@@ -26,16 +29,28 @@ export function siteGraph(lang: Lang): SchemaNode[] {
   const profile = getProfile(lang);
   const topics =
     lang === "en"
-      ? ["Web development", "Cybersecurity", "Video game development", "Augmented reality", "UX/UI design"]
-      : ["Desarrollo web", "Ciberseguridad", "Desarrollo de videojuegos", "Realidad aumentada", "Diseño UX/UI"];
+      ? [
+          "Web development",
+          "Cybersecurity",
+          "Video game development",
+          "Augmented reality",
+          "UX/UI design",
+        ]
+      : [
+          "Desarrollo web",
+          "Ciberseguridad",
+          "Desarrollo de videojuegos",
+          "Realidad aumentada",
+          "Diseño UX/UI",
+        ];
 
   return [
     {
       "@type": "WebSite",
       "@id": WEBSITE_ID,
       url: SITE_URL,
-      name: "Wilson Yépez — @Pryw00",
-      alternateName: ["Pryw00", "pryw.dev"],
+      name: "Wilson Yépez — @prywdev",
+      alternateName: ["pryw", "pryw.dev"],
       inLanguage: ["es-EC", "en-US"],
       publisher: { "@id": PERSON_ID },
     },
@@ -46,7 +61,10 @@ export function siteGraph(lang: Lang): SchemaNode[] {
       alternateName: profile.handle.replace("@", ""),
       url: SITE_URL,
       image: abs("/images/portrait.jpg"),
-      jobTitle: lang === "en" ? "Web Developer & Systems Engineer" : "Desarrollador web e ingeniero en sistemas",
+      jobTitle:
+        lang === "en"
+          ? "Web Developer & Systems Engineer"
+          : "Desarrollador web e ingeniero en sistemas",
       description: profile.bio,
       address: {
         "@type": "PostalAddress",
@@ -75,7 +93,10 @@ export function siteGraph(lang: Lang): SchemaNode[] {
 /** Breadcrumb trail: Home › …items. Each item is [name, path]. */
 export function breadcrumbs(lang: Lang, items: [string, string][]): SchemaNode {
   const t = useTranslations(lang);
-  const trail: [string, string][] = [[t("nav.home"), path("home", lang)], ...items];
+  const trail: [string, string][] = [
+    [t("nav.home"), path("home", lang)],
+    ...items,
+  ];
   return {
     "@type": "BreadcrumbList",
     itemListElement: trail.map(([name, p], i) => ({

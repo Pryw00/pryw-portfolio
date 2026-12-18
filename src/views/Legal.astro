@@ -3,162 +3,207 @@
  * Privacy policy and legal notice (ES + EN). One view, two documents:
  * pages pass `doc="privacy"` or `doc="legal"`.
  */
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { getProfile } from '../data/profile';
-import { getLangFromUrl, useTranslations, path } from '../i18n/ui';
-import { abs, pageNode, sectionCrumbs, PERSON_ID } from '../data/schema';
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getProfile } from "../data/profile";
+import { getLangFromUrl, useTranslations, path } from "../i18n/ui";
+import { abs, pageNode, sectionCrumbs, PERSON_ID } from "../data/schema";
 
 interface Props {
-  doc: 'privacy' | 'legal';
+  doc: "privacy" | "legal";
 }
 
 const { doc } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const profile = getProfile(lang);
-const updated = '2026-12-15';
-const site = 'pryw.dev';
+const updated = "2026-12-15";
+const site = "pryw.dev";
 
 type Section = { h: string; p: string[] };
-type Doc = { title: string; description: string; lead: string; sections: Section[] };
+type Doc = {
+  title: string;
+  description: string;
+  lead: string;
+  sections: Section[];
+};
 
-const docs: Record<'es' | 'en', Record<'privacy' | 'legal', Doc>> = {
+const docs: Record<"es" | "en", Record<"privacy" | "legal", Doc>> = {
   es: {
     privacy: {
-      title: 'Política de privacidad',
+      title: "Política de privacidad",
       description: `Cómo ${site} trata los datos de quienes visitan el sitio: analítica anónima, sin cookies publicitarias ni venta de datos.`,
       lead: `Este es un portafolio personal. Recojo los mínimos datos posibles y nunca los vendo ni los comparto con fines publicitarios.`,
       sections: [
         {
-          h: 'Responsable',
-          p: [`${profile.name} (${profile.handle}), desarrollador web independiente con base en ${profile.location}. Puedes escribirme desde la sección de contacto al pie de cada página.`],
-        },
-        {
-          h: 'Qué datos se recogen',
+          h: "Responsable",
           p: [
-            'Analítica de visitas anónima y agregada: páginas vistas, país aproximado, tipo de dispositivo, navegador y sitio de procedencia. No se usan cookies publicitarias ni se crean perfiles individuales.',
-            'Si me escribes por email, WhatsApp o teléfono, guardo tu mensaje y tus datos de contacto solo para responderte.',
+            `${profile.name} (${profile.handle}), desarrollador web independiente con base en ${profile.location}. Puedes escribirme desde la sección de contacto al pie de cada página.`,
           ],
         },
         {
-          h: 'Para qué se usan',
-          p: ['Para saber qué contenido resulta útil, mejorar el sitio y responder a tus consultas. La base legal es mi interés legítimo en mantener el sitio y tu consentimiento cuando me contactas.'],
+          h: "Qué datos se recogen",
+          p: [
+            "Analítica de visitas anónima y agregada: páginas vistas, país aproximado, tipo de dispositivo, navegador y sitio de procedencia. No se usan cookies publicitarias ni se crean perfiles individuales.",
+            "Si me escribes por email, WhatsApp o teléfono, guardo tu mensaje y tus datos de contacto solo para responderte.",
+          ],
         },
         {
-          h: 'Con quién se comparten',
-          p: ['Con nadie, salvo los proveedores técnicos imprescindibles (alojamiento y analítica) que tratan los datos por cuenta mía, u obligación legal.'],
+          h: "Para qué se usan",
+          p: [
+            "Para saber qué contenido resulta útil, mejorar el sitio y responder a tus consultas. La base legal es mi interés legítimo en mantener el sitio y tu consentimiento cuando me contactas.",
+          ],
         },
         {
-          h: 'Cuánto tiempo se guardan',
-          p: ['Las estadísticas agregadas se conservan mientras el sitio esté activo. Los mensajes de contacto, mientras dure la conversación o la relación profesional.'],
+          h: "Con quién se comparten",
+          p: [
+            "Con nadie, salvo los proveedores técnicos imprescindibles (alojamiento y analítica) que tratan los datos por cuenta mía, u obligación legal.",
+          ],
         },
         {
-          h: 'Tus derechos',
-          p: ['Puedes pedir acceso, rectificación, eliminación u oposición al tratamiento de tus datos, conforme a la Ley Orgánica de Protección de Datos Personales del Ecuador y, si aplica, al RGPD. Escríbeme desde el contacto del pie de página.'],
+          h: "Cuánto tiempo se guardan",
+          p: [
+            "Las estadísticas agregadas se conservan mientras el sitio esté activo. Los mensajes de contacto, mientras dure la conversación o la relación profesional.",
+          ],
+        },
+        {
+          h: "Tus derechos",
+          p: [
+            "Puedes pedir acceso, rectificación, eliminación u oposición al tratamiento de tus datos, conforme a la Ley Orgánica de Protección de Datos Personales del Ecuador y, si aplica, al RGPD. Escríbeme desde el contacto del pie de página.",
+          ],
         },
       ],
     },
     legal: {
-      title: 'Aviso legal',
+      title: "Aviso legal",
       description: `Titularidad, condiciones de uso y propiedad intelectual de ${site}, el portafolio de ${profile.name}.`,
       lead: `Información sobre quién está detrás de ${site} y las condiciones para usar este sitio.`,
       sections: [
         {
-          h: 'Titular',
-          p: [`${profile.name} (${profile.handle}), ${profile.title}. Ubicación: ${profile.location}. Contacto: sección de contacto al pie de la página.`],
-        },
-        {
-          h: 'Objeto',
-          p: [`${site} es un portafolio profesional que muestra proyectos propios y sitios web desarrollados para clientes. No vende productos ni servicios en línea.`],
-        },
-        {
-          h: 'Propiedad intelectual',
+          h: "Titular",
           p: [
-            'El diseño, el código y los textos de este sitio son obra de Wilson Yépez, salvo que se indique lo contrario.',
-            'Las marcas, logotipos y capturas de los proyectos de clientes pertenecen a sus titulares y se muestran solo como referencia del trabajo realizado.',
+            `${profile.name} (${profile.handle}), ${profile.title}. Ubicación: ${profile.location}. Contacto: sección de contacto al pie de la página.`,
           ],
         },
         {
-          h: 'Enlaces externos',
-          p: ['El sitio enlaza a webs de clientes y terceros. No me hago responsable de su contenido ni de sus políticas.'],
+          h: "Objeto",
+          p: [
+            `${site} es un portafolio profesional que muestra proyectos propios y sitios web desarrollados para clientes. No vende productos ni servicios en línea.`,
+          ],
         },
         {
-          h: 'Responsabilidad',
-          p: ['La información se ofrece tal cual, con la mayor exactitud posible. Puede cambiar sin previo aviso.'],
+          h: "Propiedad intelectual",
+          p: [
+            "El diseño, el código y los textos de este sitio son obra de Wilson Yépez, salvo que se indique lo contrario.",
+            "Las marcas, logotipos y capturas de los proyectos de clientes pertenecen a sus titulares y se muestran solo como referencia del trabajo realizado.",
+          ],
         },
         {
-          h: 'Ley aplicable',
-          p: ['Este aviso se rige por la legislación de la República del Ecuador.'],
+          h: "Enlaces externos",
+          p: [
+            "El sitio enlaza a webs de clientes y terceros. No me hago responsable de su contenido ni de sus políticas.",
+          ],
+        },
+        {
+          h: "Responsabilidad",
+          p: [
+            "La información se ofrece tal cual, con la mayor exactitud posible. Puede cambiar sin previo aviso.",
+          ],
+        },
+        {
+          h: "Ley aplicable",
+          p: [
+            "Este aviso se rige por la legislación de la República del Ecuador.",
+          ],
         },
       ],
     },
   },
   en: {
     privacy: {
-      title: 'Privacy policy',
+      title: "Privacy policy",
       description: `How ${site} handles visitor data: anonymous analytics, no advertising cookies and no data sales.`,
-      lead: 'This is a personal portfolio. I collect as little data as possible and never sell it or share it for advertising.',
+      lead: "This is a personal portfolio. I collect as little data as possible and never sell it or share it for advertising.",
       sections: [
         {
-          h: 'Controller',
-          p: [`${profile.name} (${profile.handle}), independent web developer based in ${profile.location}. You can reach me from the contact section at the bottom of every page.`],
-        },
-        {
-          h: 'What data is collected',
+          h: "Controller",
           p: [
-            'Anonymous, aggregated visit analytics: pages viewed, approximate country, device type, browser and referring site. No advertising cookies are used and no individual profiles are built.',
-            'If you contact me by email, WhatsApp or phone, I keep your message and contact details only to reply to you.',
+            `${profile.name} (${profile.handle}), independent web developer based in ${profile.location}. You can reach me from the contact section at the bottom of every page.`,
           ],
         },
         {
-          h: 'Why it is used',
-          p: ['To learn which content is useful, improve the site and answer your enquiries. The legal basis is my legitimate interest in running the site, and your consent when you contact me.'],
+          h: "What data is collected",
+          p: [
+            "Anonymous, aggregated visit analytics: pages viewed, approximate country, device type, browser and referring site. No advertising cookies are used and no individual profiles are built.",
+            "If you contact me by email, WhatsApp or phone, I keep your message and contact details only to reply to you.",
+          ],
         },
         {
-          h: 'Who it is shared with',
-          p: ['No one, except the essential technical providers (hosting and analytics) that process data on my behalf, or where required by law.'],
+          h: "Why it is used",
+          p: [
+            "To learn which content is useful, improve the site and answer your enquiries. The legal basis is my legitimate interest in running the site, and your consent when you contact me.",
+          ],
         },
         {
-          h: 'How long it is kept',
-          p: ['Aggregated statistics are kept while the site is online. Contact messages are kept for as long as the conversation or working relationship lasts.'],
+          h: "Who it is shared with",
+          p: [
+            "No one, except the essential technical providers (hosting and analytics) that process data on my behalf, or where required by law.",
+          ],
         },
         {
-          h: 'Your rights',
-          p: ["You can ask to access, correct, delete or object to the processing of your data, under Ecuador's Personal Data Protection Law and, where applicable, the GDPR. Write to me from the contact section in the footer."],
+          h: "How long it is kept",
+          p: [
+            "Aggregated statistics are kept while the site is online. Contact messages are kept for as long as the conversation or working relationship lasts.",
+          ],
+        },
+        {
+          h: "Your rights",
+          p: [
+            "You can ask to access, correct, delete or object to the processing of your data, under Ecuador's Personal Data Protection Law and, where applicable, the GDPR. Write to me from the contact section in the footer.",
+          ],
         },
       ],
     },
     legal: {
-      title: 'Legal notice',
+      title: "Legal notice",
       description: `Ownership, terms of use and intellectual property of ${site}, the portfolio of ${profile.name}.`,
       lead: `Who is behind ${site} and the terms for using this site.`,
       sections: [
         {
-          h: 'Owner',
-          p: [`${profile.name} (${profile.handle}), ${profile.title}. Location: ${profile.location}. Contact: see the contact section at the bottom of the page.`],
-        },
-        {
-          h: 'Purpose',
-          p: [`${site} is a professional portfolio showing personal projects and websites built for clients. It does not sell products or services online.`],
-        },
-        {
-          h: 'Intellectual property',
+          h: "Owner",
           p: [
-            'The design, code and copy of this site are the work of Wilson Yépez unless stated otherwise.',
+            `${profile.name} (${profile.handle}), ${profile.title}. Location: ${profile.location}. Contact: see the contact section at the bottom of the page.`,
+          ],
+        },
+        {
+          h: "Purpose",
+          p: [
+            `${site} is a professional portfolio showing personal projects and websites built for clients. It does not sell products or services online.`,
+          ],
+        },
+        {
+          h: "Intellectual property",
+          p: [
+            "The design, code and copy of this site are the work of Wilson Yépez unless stated otherwise.",
             "Client brands, logos and screenshots belong to their owners and are shown only as a reference of the work done.",
           ],
         },
         {
-          h: 'External links',
-          p: ['The site links to client and third-party websites. I am not responsible for their content or policies.'],
+          h: "External links",
+          p: [
+            "The site links to client and third-party websites. I am not responsible for their content or policies.",
+          ],
         },
         {
-          h: 'Liability',
-          p: ['Information is provided as is, as accurately as possible, and may change without notice.'],
+          h: "Liability",
+          p: [
+            "Information is provided as is, as accurately as possible, and may change without notice.",
+          ],
         },
         {
-          h: 'Governing law',
-          p: ['This notice is governed by the laws of the Republic of Ecuador.'],
+          h: "Governing law",
+          p: [
+            "This notice is governed by the laws of the Republic of Ecuador.",
+          ],
         },
       ],
     },
@@ -166,30 +211,43 @@ const docs: Record<'es' | 'en', Record<'privacy' | 'legal', Doc>> = {
 };
 
 const d = docs[lang][doc];
-const pageTitle = `${d.title} — Wilson Yépez @Pryw00`;
+const pageTitle = `${d.title} — Wilson Yépez @prywdev`;
 const schema = [
-  pageNode('WebPage', lang, abs(path(doc, lang)), pageTitle, d.description, {
-    about: { '@id': PERSON_ID },
+  pageNode("WebPage", lang, abs(path(doc, lang)), pageTitle, d.description, {
+    about: { "@id": PERSON_ID },
     dateModified: updated,
   }),
   sectionCrumbs(lang, doc, d.title),
 ];
-const updatedLabel = lang === 'en' ? 'Last updated' : 'Última actualización';
+const updatedLabel = lang === "en" ? "Last updated" : "Última actualización";
 ---
+
 <BaseLayout title={pageTitle} description={d.description} schema={schema}>
-  <article class="wrap pt-[calc(var(--header-h)+var(--space-lg))] pb-(--space-xl)" aria-labelledby="legal-heading">
+  <article
+    class="wrap pt-[calc(var(--header-h)+var(--space-lg))] pb-(--space-xl)"
+    aria-labelledby="legal-heading"
+  >
     <header class="mb-(--space-lg) max-w-[60ch]">
-      <p class="eyebrow">{t('footer.legalNav')}</p>
-      <h1 id="legal-heading" class="heading-art mt-(--space-xs) text-(length:--text-h1)">{d.title}</h1>
+      <p class="eyebrow">{t("footer.legalNav")}</p>
+      <h1
+        id="legal-heading"
+        class="heading-art mt-(--space-xs) text-(length:--text-h1)"
+      >
+        {d.title}
+      </h1>
       <p class="mt-(--space-md) text-soft">{d.lead}</p>
-      <p class="mono mt-(--space-sm) text-soft">{updatedLabel}: <time datetime={updated}>{updated}</time></p>
+      <p class="mono mt-(--space-sm) text-soft">
+        {updatedLabel}: <time datetime={updated}>{updated}</time>
+      </p>
     </header>
 
     <div class="prose-dark max-w-[68ch]">
       {d.sections.map((s) => (
         <section>
           <h2>{s.h}</h2>
-          {s.p.map((p) => <p>{p}</p>)}
+          {s.p.map((p) => (
+            <p>{p}</p>
+          ))}
         </section>
       ))}
     </div>
