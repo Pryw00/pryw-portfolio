@@ -48,6 +48,9 @@ const schema = [
   >
     <p class="eyebrow">
       {t("about.eyebrow")} · {profile.handle}
+      <span class="text-soft">
+        ({t("about.formerly")} {profile.formerHandles.join(", ")})
+      </span>
     </p>
     <h1
       id="about-heading"

@@ -50,7 +50,7 @@ export function siteGraph(lang: Lang): SchemaNode[] {
       "@id": WEBSITE_ID,
       url: SITE_URL,
       name: "Wilson Yépez — @prywdev",
-      alternateName: ["pryw", "pryw.dev"],
+      alternateName: ["prywdev", "pryw", "pryw.dev", "Pryw00"],
       inLanguage: ["es-EC", "en-US"],
       publisher: { "@id": PERSON_ID },
     },
@@ -58,7 +58,9 @@ export function siteGraph(lang: Lang): SchemaNode[] {
       "@type": "Person",
       "@id": PERSON_ID,
       name: profile.name,
-      alternateName: profile.handle.replace("@", ""),
+      alternateName: [profile.handle, ...profile.formerHandles, "pryw"].map(
+        (h) => h.replace("@", ""),
+      ),
       url: SITE_URL,
       image: abs("/images/portrait.jpg"),
       jobTitle:

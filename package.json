@@ -11,7 +11,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "screenshots": "node scripts/capture-screenshots.mjs",
-    "og": "node scripts/generate-og.mjs"
+    "og": "node scripts/generate-og.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.2.0",

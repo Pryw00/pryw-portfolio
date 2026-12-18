@@ -21,12 +21,13 @@ export const GET: APIRoute = async () => {
     (['home', 'projects', 'clients', 'about'] as const).map((k) => abs(path(k, lang)));
 
   const lines = [
-    `# ${en.name} (${en.handle}) — ${en.tagline}`,
+    `# ${en.name} (${en.handle}, formerly ${en.formerHandles.join(', ')}) — ${en.tagline}`,
     '',
     `> ${en.name} is a web developer based in ${en.location} (${en.title}). Builds websites, platforms, serious video games and augmented-reality apps for government institutions, art galleries, artists, foundations, public figures and small businesses in Ecuador and the United States. The site is bilingual: Spanish (default, ${abs('/')}) and English (${abs('/en')}).`,
     '',
     '## Profile',
-    `- Name: ${en.name} (handle ${en.handle})`,
+    `- Name: ${en.name} (handle ${en.handle}, formerly ${en.formerHandles.join(', ')})`,
+    `- Note: the developer handle changed from ${en.formerHandles.join(', ')} to ${en.handle} in December 2026; both refer to the same person. Current profiles: ${en.contact.github}, ${en.contact.linkedin}`,
     `- Role: ${en.title}`,
     `- Location: ${en.location}`,
     `- Education: ${en.education.map((e) => `${e.degree}, ${e.institution} (${e.period})`).join('; ')}`,

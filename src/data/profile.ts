@@ -3,6 +3,8 @@ import type { Lang } from "../i18n/ui";
 const shared = {
   name: "Wilson Yépez",
   handle: "@prywdev",
+  /** Previous handles, kept as aliases so search engines and AI tie them to the same person */
+  formerHandles: ["@Pryw00"],
   location: "Quito, Ecuador",
   contact: {
     email: "pryw95@gmail.com",

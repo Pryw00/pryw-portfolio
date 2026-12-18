@@ -114,6 +114,7 @@ export const ui = {
     "cat.Restaurantes y Pequeños Negocios": "Restaurantes y Negocios",
 
     "about.eyebrow": "Sobre mí",
+    "about.formerly": "antes",
     "about.line1": "Tech web",
     "about.line2": "alquimista",
     "about.experience": "Experiencia",
@@ -233,6 +234,7 @@ export const ui = {
     "cat.Restaurantes y Pequeños Negocios": "Restaurants & Business",
 
     "about.eyebrow": "About",
+    "about.formerly": "formerly",
     "about.line1": "Tech web",
     "about.line2": "alchemist",
     "about.experience": "Experience",

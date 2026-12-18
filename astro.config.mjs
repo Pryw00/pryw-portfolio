@@ -11,7 +11,14 @@ export default defineConfig({
   // URLs without a trailing slash: matches internal links, canonicals and the sitemap
   trailingSlash: 'never',
   integrations: [
-    sitemap({ i18n: { defaultLocale: 'es', locales: { es: 'es-EC', en: 'en-US' } } }),
+    sitemap({
+      i18n: { defaultLocale: 'es', locales: { es: 'es-EC', en: 'en-US' } },
+      // Build date as lastmod: tells crawlers every page should be re-read after a deploy
+      serialize(item) {
+        item.lastmod = new Date().toISOString();
+        return item;
+      },
+    }),
     mdx(),
   ],
   vite: {
