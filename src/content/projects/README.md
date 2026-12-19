@@ -41,8 +41,8 @@ links:
 
 # ── Galería ──────────────────────────────────────────────────
 images:
-  - "/images/projects/gad-ibarra/01.jpg"
-  - src: "/images/projects/gad-ibarra/02.jpg"
+  - "/images/projects/shields/01.jpg"
+  - src: "/images/projects/shields/02.jpg"
     caption: "Mapa de sectores"
 
 # ── Estado e inicio ──────────────────────────────────────────
@@ -65,7 +65,7 @@ enlaces y subtítulos con `## Título`.
 
 | Campo         | Tipo                   | Qué hace                                                                                                                                                       |
 | :------------ | :--------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `title`       | texto                  | Título. Si lleva `—` (raya con espacios), la parte izquierda sale grande en el mosaico y la derecha como subtítulo pequeño: `"Dashboard — Asamblea Nacional"`. |
+| `title`       | texto                  | Título. Si lleva `—` (raya con espacios), la parte izquierda sale grande en el mosaico y la derecha como subtítulo pequeño: `"RetroWiki — Organización gubernamental"`. |
 | `description` | texto                  | Entradilla de la página del proyecto y descripción para buscadores y redes sociales.                                                                           |
 | `role`        | texto                  | Tu rol. Sale en la ficha lateral y al pasar el mouse por la tarjeta del mosaico.                                                                               |
 | `order`       | número                 | Orden en la página Proyectos (1 primero). Define también cuál es el "Siguiente proyecto".                                                                      |
