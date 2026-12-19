@@ -82,12 +82,14 @@ export const ui = {
     "kind.web": "Web",
     "kind.game": "Videojuego",
     "kind.app": "App",
+    "kind.tool": "Herramienta",
+    "kind.plugin": "Plugin WordPress",
     "kind.client": "Sitio de cliente",
 
     "work.eyebrow": "Trabajo",
     "work.title": "Proyectos",
     "work.lead":
-      "Todo mi trabajo en un solo lugar: plataformas para instituciones y ciudadanía, videojuegos serios, apps con realidad aumentada y sitios a medida para artistas, galerías y marcas.",
+      "Todo mi trabajo en un solo lugar: plataformas para instituciones y ciudadanía, videojuegos serios, apps con realidad aumentada, herramientas con IA local, plugins de WordPress y sitios a medida para artistas, galerías y marcas.",
     "work.all": "Todos",
     "work.filter": "Filtrar proyectos por tipo",
     "work.clientsLink": "Directorio de clientes →",
@@ -202,12 +204,14 @@ export const ui = {
     "kind.web": "Web",
     "kind.game": "Game",
     "kind.app": "App",
+    "kind.tool": "Tool",
+    "kind.plugin": "WordPress plugin",
     "kind.client": "Client site",
 
     "work.eyebrow": "Work",
     "work.title": "Projects",
     "work.lead":
-      "All my work in one place: platforms for institutions and citizens, serious games, augmented-reality apps and custom websites for artists, galleries and brands.",
+      "All my work in one place: platforms for institutions and citizens, serious games, augmented-reality apps, local-AI tools, WordPress plugins and custom websites for artists, galleries and brands.",
     "work.all": "All",
     "work.filter": "Filter projects by type",
     "work.clientsLink": "Client directory →",

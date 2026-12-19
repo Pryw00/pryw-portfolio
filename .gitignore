@@ -36,3 +36,6 @@ Thumbs.db
 # editor
 .vscode/*
 !.vscode/extensions.json
+
+# Personal documents (diplomas, IDs): source material, never published
+Datos Actualizados de formacion/

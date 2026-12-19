@@ -1,7 +1,7 @@
 ---
-title: "Dashboard — Asamblea Nacional"
-description: "Wiki interactiva con estética retro-gaming para explorar información legislativa de los asambleístas de Ecuador. Permite navegar el perfil, historial de votaciones y datos de contacto de cada miembro de la Asamblea Nacional con una interfaz inmersiva y visual."
-role: "Full-stack development, diseño visual, soporte técnico"
+title: "RetroWiki — Asamblea Nacional"
+description: "Wiki interactiva con estética retro-gaming para explorar información pública legislativa de la Asamblea Nacional del Ecuador, con una interfaz inmersiva y visual."
+role: "Desarrollo full-stack y diseño visual"
 images: []
 liveUrl: ""
 order: 6
@@ -10,10 +10,17 @@ color: "orange"
 art: "pixel"
 year: "2024"
 kind: "web"
-stack: [JavaScript, PHP, SQL, CSS]
+stack: [PHP, JavaScript, SQL, GSAP, Howler.js, Docker]
 size: "tall"
 ---
 
-Dashboard interactivo estilo retro-gaming construido para la Asamblea Nacional del Ecuador. La plataforma permite explorar de forma visual e intuitiva la información de los asambleístas: perfiles, historial de votaciones, datos de contacto y estadísticas legislativas.
+RetroWiki convierte la consulta de información pública en algo parecido a jugar un videojuego de 8 bits. En lugar de tablas y buscadores, el visitante entra por una pantalla de inicio animada con un botón **PLAY**, y a partir de ahí recorre el contenido como si avanzara por los niveles de un juego.
 
-El proyecto implicó diseño de arquitectura full-stack, diseño de la interfaz de usuario con identidad visual propia, e integración de soporte técnico continuo para el equipo interno.
+## Cómo funciona
+
+- **Navegación por regiones:** una cuadrícula interactiva y paginada lleva del mapa general a cada ficha.
+- **Fichas tipo juego:** cada perfil se presenta como la pantalla de un personaje, con ventanas emergentes al estilo de los menús retro (estandarte, modo de juego, logros e inventario).
+- **Sonido y música:** banda sonora retro continua entre vistas y efectos de sonido en cada interacción, con Howler.js.
+- **Animación:** transiciones y efectos con GSAP, pixel art y tipografía de 8 bits (NES.css / SNES.css).
+- **Participación:** formulario de reseñas con moderación antes de publicarse.
+- **Responsive:** pensada para escritorio, tablet y móvil.

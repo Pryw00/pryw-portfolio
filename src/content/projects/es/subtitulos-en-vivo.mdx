@@ -1,0 +1,22 @@
+---
+title: "Subtítulos en vivo — EN → ES"
+description: "Programa para Windows que escucha el audio del equipo, lo transcribe y muestra la traducción al español en una franja siempre visible, incluso con el video a pantalla completa. Todo se procesa en el PC: sin nube y sin enviar el audio a ningún sitio."
+role: "Diseño y desarrollo, integración de modelos de IA locales"
+links:
+  - label: "Código en GitHub"
+    url: "https://github.com/prywdev/tool-subtitles-live"
+order: 7
+credit: "Diseño y desarrollo por Wilson Yépez / @prywdev"
+color: "purple"
+art: "waves"
+year: "2026"
+kind: "tool"
+stack: [Python, faster-whisper, Argos Translate, CTranslate2, WASAPI]
+size: "sm"
+---
+
+Una herramienta para ver películas, series, cursos o directos en inglés con subtítulos en español aunque la plataforma no los ofrezca. Escucha lo que suena en Windows (cualquier navegador o programa) y muestra la traducción en una franja flotante que se puede mover, agrandar y hacer transparente.
+
+Todo corre en local: la captura *loopback* de WASAPI toma el audio, el VAD Silero detecta las frases, **faster-whisper** las transcribe (con GPU NVIDIA o, si no la hay, con el procesador) y un modelo **Argos** en→es las traduce con CTranslate2. No se descarga el contenido ni se envía el audio a ningún servidor.
+
+Es software libre con licencia GPL-3.0.

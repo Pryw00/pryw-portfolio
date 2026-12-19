@@ -1,6 +1,7 @@
 ---
 import { getProfile } from "../data/profile";
 import { contact } from "../data/contact";
+import SocialIcons from "./SocialIcons.astro";
 import { getLangFromUrl, useTranslations, path } from "../i18n/ui";
 
 const lang = getLangFromUrl(Astro.url);
@@ -8,11 +9,11 @@ const t = useTranslations(lang);
 const profile = getProfile(lang);
 
 const socials = [
-  { label: "GitHub", href: profile.contact.github },
-  { label: "LinkedIn", href: profile.contact.linkedin },
+  ...profile.socials,
   {
     label: "WhatsApp",
     href: "#contacto",
+    icon: "whatsapp" as const,
     sealed: contact.whatsapp.sealed,
   },
 ];
@@ -70,20 +71,11 @@ const linkClass =
 
       <div class="flex flex-col items-start gap-1">
         <span class="mono mb-2 text-soft">{t("footer.social")}</span>
-        {
-          socials.map((s) => (
-            <a
-              href={s.href}
-              data-contact={s.sealed ? "wa" : undefined}
-              data-v={s.sealed}
-              class={linkClass}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {s.label} ↗
-            </a>
-          ))
-        }
+        <SocialIcons
+          items={socials}
+          class="-ml-3 grid w-fit grid-cols-4 gap-1"
+          size="1.35rem"
+        />
       </div>
 
       <nav class="flex flex-col items-start gap-1" aria-label={t("nav.footer")}>

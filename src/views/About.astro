@@ -163,7 +163,7 @@ const schema = [
               <span>
                 {t.title}{" "}
                 <span class="text-soft">
-                  — {t.platform} · {t.hours}h
+                  — {t.platform}{t.hours ? ` · ${t.hours}h` : ""}
                 </span>
               </span>
             </li>

@@ -8,7 +8,7 @@ import { getProjects, getClients } from '../data/work';
 import { path, projectPath, type Lang } from '../i18n/ui';
 import { abs } from '../data/schema';
 
-const kindLabel = { web: 'Web platform', game: 'Video game', app: 'App' } as const;
+const kindLabel = { web: 'Web platform', game: 'Video game', app: 'App', tool: 'Software tool', plugin: 'WordPress plugin' } as const;
 
 export const GET: APIRoute = async () => {
   const es = getProfile('es');
@@ -27,15 +27,14 @@ export const GET: APIRoute = async () => {
     '',
     '## Profile',
     `- Name: ${en.name} (handle ${en.handle}, formerly ${en.formerHandles.join(', ')})`,
-    `- Note: the developer handle changed from ${en.formerHandles.join(', ')} to ${en.handle} in December 2026; both refer to the same person. Current profiles: ${en.contact.github}, ${en.contact.linkedin}`,
+    `- Note: the developer handle changed from ${en.formerHandles.join(', ')} to ${en.handle} in December 2026; both refer to the same person. Current profiles: ${en.socials.map((s) => s.href).join(', ')}`,
     `- Role: ${en.title}`,
     `- Location: ${en.location}`,
     `- Education: ${en.education.map((e) => `${e.degree}, ${e.institution} (${e.period})`).join('; ')}`,
     `- Experience: ${en.experience.map((e) => `${e.role} at ${e.company}`).join('; ')}`,
     `- Skills: ${en.skills.join(', ')}`,
     `- Languages: Spanish, English`,
-    `- LinkedIn: ${en.contact.linkedin}`,
-    `- GitHub: ${en.contact.github}`,
+    ...en.socials.map((s) => `- ${s.label}: ${s.href}`),
     `- Contact: use the contact section at the bottom of any page of ${abs('/')}`,
     '',
     '## Pages',

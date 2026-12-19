@@ -99,8 +99,12 @@ const schema = [
     author: { "@id": PERSON_ID },
     keywords: stack.join(", "),
     ...(kind !== "web" && {
-      applicationCategory:
-        kind === "game" ? "GameApplication" : "MobileApplication",
+      applicationCategory: {
+        game: "GameApplication",
+        app: "MobileApplication",
+        tool: "UtilitiesApplication",
+        plugin: "DeveloperApplication",
+      }[kind],
     }),
     ...(visitUrl && { url: visitUrl, sameAs: visitUrl }),
     ...(archived && archiveUrl && { archivedAt: archiveUrl }),

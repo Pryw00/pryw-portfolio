@@ -1,0 +1,19 @@
+---
+title: "Akeeba Backup — FTP Offload"
+description: "A WordPress add-on that sends Akeeba Backup archives to an FTP/FTPS server or a private HTTPS receiver, part by part, so the hosting never fills up with the full archive."
+role: "Plugin design and development, security"
+order: 15
+credit: "Design and development by Wilson Yépez / @prywdev"
+color: "cyan"
+year: "2026"
+kind: "plugin"
+stack: [WordPress, PHP, FTP/FTPS, HMAC]
+size: "sm"
+---
+
+It solves a common problem on shared hosting: the full backup doesn't fit on the disk. The plugin uploads each part as soon as Akeeba closes it, verifies it and can delete the local copy.
+
+- FTP, FTPS or HTTPS transport with resumable chunked uploads.
+- Background processes with crash detection and retries.
+- Dated remote folders and configurable retention.
+- An HTTPS receiver signed with HMAC-SHA256, with protected backup folders.

@@ -87,7 +87,7 @@ export function siteGraph(lang: Lang): SchemaNode[] {
       })),
       knowsAbout: [...topics, ...profile.skills],
       knowsLanguage: ["es", "en"],
-      sameAs: [profile.contact.linkedin, profile.contact.github],
+      sameAs: profile.socials.map((s) => s.href),
     },
   ];
 }

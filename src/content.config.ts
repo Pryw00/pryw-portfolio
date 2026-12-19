@@ -54,7 +54,7 @@ const projects = defineCollection({
     // Write it in one language file only; the other inherits it (data/work.ts). Default: dots.
     art: artSchema.optional(),
     year: z.string(),
-    kind: z.enum(["web", "game", "app"]),
+    kind: z.enum(["web", "game", "app", "tool", "plugin"]),
     stack: z.array(z.string()).default([]),
     size: z.enum(["sm", "tall", "wide"]).default("sm"),
     status,

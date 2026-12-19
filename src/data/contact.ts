@@ -15,7 +15,7 @@ export function seal(value: string): string {
   return Buffer.from(bytes).toString("base64");
 }
 
-/** "pryw95@gmail.com" → "pr•••@gmail.com" */
+/** "prywdev@gmail.com" → "pr•••@gmail.com" */
 function maskEmail(email: string): string {
   const [local, domain] = email.split("@");
   return `${local.slice(0, 2)}•••@${domain}`;

@@ -70,7 +70,7 @@ enlaces y subtítulos con `## Título`.
 | `role`        | texto                  | Tu rol. Sale en la ficha lateral y al pasar el mouse por la tarjeta del mosaico.                                                                               |
 | `order`       | número                 | Orden en la página Proyectos (1 primero). Define también cuál es el "Siguiente proyecto".                                                                      |
 | `year`        | texto                  | Año que se muestra, entre comillas: `"2024"` o `"2023–2024"`.                                                                                                  |
-| `kind`        | `web` · `game` · `app` | Tipo de proyecto. Alimenta los filtros de la página Proyectos y se traduce solo ("Videojuego" / "Game").                                                       |
+| `kind`        | `web` · `game` · `app` · `tool` · `plugin` | Tipo de proyecto. Alimenta los filtros de la página Proyectos y se traduce solo ("Videojuego" / "Game", "Herramienta" / "Tool", "Plugin WordPress" / "WordPress plugin"). |
 
 ### Aspecto
 
@@ -93,6 +93,8 @@ Colores de referencia:
 | :-------- | :------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `liveUrl` | URL                       | Enlace principal. Muestra **"Ver sitio en vivo ↗"** arriba en el hero (con punto verde) y en la ficha lateral. Déjalo vacío (`""`) o quítalo si no hay. |
 | `links`   | lista de `{ label, url }` | Botones extra con tu propio texto (demo, video, tienda, repositorio…). Salen en la ficha, junto al principal.                                           |
+
+> **Regla de repositorios:** solo se enlaza el código de los repos **públicos** (`label: "Código en GitHub"` / `"Source on GitHub"`). Los privados se describen sin enlace al código. Los productos que se venderán (p. ej. `tiktok-monitor`) llevan `"Demo bajo pedido"` → `https://pryw.dev/#contacto` (en inglés, `https://pryw.dev/en#contacto`).
 
 ### Galería
 

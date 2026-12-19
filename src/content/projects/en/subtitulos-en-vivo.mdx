@@ -1,0 +1,21 @@
+---
+title: "Live subtitles — EN → ES"
+description: "A Windows program that listens to the computer's audio, transcribes it and shows the Spanish translation in an always-on-top strip, even over full-screen video. Everything runs on the PC: no cloud, and the audio never leaves the machine."
+role: "Design and development, local AI model integration"
+links:
+  - label: "Source on GitHub"
+    url: "https://github.com/prywdev/tool-subtitles-live"
+order: 7
+credit: "Design and development by Wilson Yépez / @prywdev"
+color: "purple"
+year: "2026"
+kind: "tool"
+stack: [Python, faster-whisper, Argos Translate, CTranslate2, WASAPI]
+size: "sm"
+---
+
+A tool for watching films, series, courses or live streams in English with Spanish subtitles, even when the platform doesn't offer them. It listens to whatever plays on Windows (any browser or program) and shows the translation in a floating strip you can move, resize and make transparent.
+
+Everything runs locally: WASAPI loopback capture grabs the audio, Silero VAD detects the sentences, **faster-whisper** transcribes them (on an NVIDIA GPU, or on the CPU when there isn't one) and an **Argos** en→es model translates them with CTranslate2. Nothing is downloaded and no audio is sent to any server.
+
+It is free software, licensed under GPL-3.0.

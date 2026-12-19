@@ -7,11 +7,23 @@ import {
   type Lang,
 } from "../i18n/ui";
 import { contact } from "../data/contact";
+import { getProfile } from "../data/profile";
+import SocialIcons from "./SocialIcons.astro";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const other: Lang = lang === "es" ? "en" : "es";
 const altHref = alternatePath(Astro.url, other);
+const { socials } = getProfile(lang);
+// WhatsApp opens from a sealed number (see data/contact.ts), so it is added here rather than in profile.ts
+const whatsapp = {
+  label: "WhatsApp",
+  href: "#contacto",
+  icon: "whatsapp" as const,
+  sealed: contact.whatsapp.sealed,
+};
+const headerSocials = [...socials.filter((s) => s.header), whatsapp];
+const menuSocials = [...socials, whatsapp];
 
 const navLinks = [
   { href: path("home", lang), label: t("nav.home") },
@@ -71,6 +83,13 @@ const isActive = (href: string) =>
           </a>
         ))}
       </nav>
+
+      <SocialIcons
+        items={headerSocials}
+        class="hidden items-center text-soft md:flex group-[.is-open]/header:hidden"
+        linkClass="hover:text-fg"
+        size="1.1rem"
+      />
 
       <a
         href={altHref}
@@ -155,22 +174,11 @@ const isActive = (href: string) =>
       >
         {contact.email.masked}
       </a>
-      <a
-        class="inline-flex min-h-11 items-center"
-        href="https://github.com/prywdev"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        GitHub ↗
-      </a>
-      <a
-        class="inline-flex min-h-11 items-center"
-        href="https://linkedin.com/in/prywdev"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        LinkedIn ↗
-      </a>
+      <SocialIcons
+        items={menuSocials}
+        class="-ml-3 flex flex-wrap items-center gap-1"
+        size="1.5rem"
+      />
     </div>
   </div>
 </header>
